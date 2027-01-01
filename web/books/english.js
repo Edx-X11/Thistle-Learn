@@ -139,7 +139,7 @@ library:[
 ['Project Gutenberg','https://www.gutenberg.org/','Reading','B2','C2','Over 70,000 free older books'],
 ['Standard Ebooks','https://standardebooks.org/','Reading','B2','C2','Free classics, carefully made for e-readers'],
 ['Purdue OWL','https://owl.purdue.edu/','Writing','B2','C2','Essays, letters and style, from a university'],
-['Plain English Campaign: free guides','https://www.plainenglish.co.uk/free-guides.html','Writing','B2','C2','How to write so that people understand'],
+['Plain English Campaign','https://www.plainenglish.co.uk/','Writing','B2','C2','Free guides to writing so that people understand'],
 ['GOV.UK: content design','https://www.gov.uk/guidance/content-design/writing-for-gov-uk','Writing','C1','C2','How the British government writes clearly'],
 ['Tatoeba','https://tatoeba.org/','Practice','A1','C1','Example sentences in hundreds of languages'],
 ['Tandem','https://www.tandem.net/','Practice','A2','C2','Find people to talk to. Part of it is paid']],
