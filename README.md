@@ -65,7 +65,7 @@ go build ./cmd/thistle-learn && ./thistle-learn
 
 ## The guide
 
-[Getting started](wiki/Getting-Started.md) · [The workbook](wiki/The-Workbook.md) · [Your own documents](wiki/Your-Own-Documents.md) · [Review and Anki](wiki/Review-and-Anki.md) · [Learning German to B2](wiki/Learning-German.md) · [Making a workbook](wiki/Making-a-Workbook.md) · [Privacy](wiki/Privacy.md) · [When something goes wrong](wiki/Troubleshooting.md)
+[Getting started](wiki/Getting-Started.md) · [The workbook](wiki/The-Workbook.md) · [Your own documents](wiki/Your-Own-Documents.md) · [Review and Anki](wiki/Review-and-Anki.md) · [Learning German to B2](wiki/Learning-German.md) · [Making a workbook](wiki/Making-a-Workbook.md) · [Privacy](wiki/Privacy.md) · [When something goes wrong](wiki/Troubleshooting.md) · [Roadmap](wiki/Roadmap.md)
 
 ## Licence
 

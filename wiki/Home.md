@@ -12,3 +12,4 @@ Workbooks you do first and compare with the answers at the end. German from zero
 - [Making a workbook](Making-a-Workbook) of your own
 - [Privacy](Privacy)
 - [When something goes wrong](Troubleshooting)
+- [Roadmap](Roadmap)
