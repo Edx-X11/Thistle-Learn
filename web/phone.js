@@ -1,5 +1,7 @@
 // The phone apps' side of the page: voices, files, storage and the reminder. Everywhere else, Phone is null.
 'use strict';
+// iPhones before iOS 15.4 don't have at()
+for (const C of [Array, String]) if (!C.prototype.at) Object.defineProperty(C.prototype, 'at', { value(n) { return this[n < 0 ? this.length + n : n]; } });
 const Phone = (() => {
   const android = globalThis.LearnNative, ios = globalThis.webkit?.messageHandlers?.learn; if (!android && !ios) return null;
   let n = 0; const waiting = new Map();

@@ -27,8 +27,8 @@ shot tried; adb uninstall $id
 
 # the real one, by hand
 adb install "$real"; adb logcat -c
-adb shell am start -W -n $id/.MainActivity; sleep 6; shot home
-sees "Das Alphabet" || trouble
+adb shell am start -W -n $id/.MainActivity; 
+sees "Das Alphabet" || trouble; shot home
 tap "[^\"]*Start here"; sees "Add all to review" || trouble; tap "Add all to review"; shot words; sees "added" || trouble
 adb shell input keyevent BACK; sleep 2; sees "Das Alphabet" || trouble
 # stopped and started, the words are still waiting: the number is on the Review button
@@ -37,7 +37,9 @@ sleep 2; adb shell am force-stop $id; adb shell am start -W -n $id/.MainActivity
 tap "Plan"; adb shell input swipe 500 1800 500 300; sleep 1; adb shell input swipe 500 1800 500 300; sleep 1; adb shell input swipe 500 1800 500 300; sleep 2; shot plan
 tap "Remind me"; shot asks; tap "Allow"; shot set; sees "Turn it off" || trouble
 adb shell dumpsys alarm | grep $id || trouble
-adb shell run-as $id am broadcast -a remind -n $id/.Reminder || true
+# what the alarm does, sent by hand; only root may
+adb root; adb wait-for-device; sleep 3; adb shell am broadcast -a remind -n $id/.Reminder; sleep 2
+adb shell dumpsys notification --noredact | grep "Time for your words" || trouble
 adb shell cmd statusbar expand-notifications; sleep 2; shot bar
 if adb logcat -d | grep "ANR in $id"; then trouble; fi
 if adb logcat -d | grep -A3 'FATAL EXCEPTION' | grep "Process: $id"; then trouble; fi
