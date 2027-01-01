@@ -1,0 +1,17 @@
+name: Library links
+# Once a month, and when the library changes: opens every link. The list of what's gone is in the run's summary.
+on:
+  schedule: [{ cron: '17 5 3 * *' }]
+  push: { branches: [main], paths: ['web/books/**', 'tools/links.mjs', '.github/workflows/links.yml'] }
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tools/links.mjs
+      - if: always()
+        run: cat links.md >> "$GITHUB_STEP_SUMMARY"

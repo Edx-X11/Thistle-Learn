@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Thistle Learn
+Comment=Workbooks you do first and compare at the end
+Exec=thistle-learn
+Icon=thistle-learn
+Categories=Education;Languages;
