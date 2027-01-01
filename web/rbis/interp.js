@@ -42,8 +42,10 @@ class Fn { constructor(n, env, self) { this.n = n; this.env = env; this.self = s
 class Nat { constructor(name, f) { this.name = name; this.f = f; } }
 class Cls { constructor(n, env, base) { this.n = n; this.name = n.name; this.env = env; this.base = base; this.methods = new Map(); this.stat = new Map(); this.struct = n.struct; for (const m of n.methods) (m.st || (n.struct && false) ? this.stat : this.methods).set(m.name, m); }
   method(k) { for (let c = this; c; c = c.base) if (c.methods.has(k)) return c.methods.get(k); return null; }
+  owner(k) { for (let c = this; c; c = c.base) if (c.methods.has(k)) return c; return null; }
   static_(k) { for (let c = this; c; c = c.base) if (c.stat.has(k)) return c.stat.get(k); return null; }
   fields() { return [...(this.base ? this.base.fields() : []), ...this.n.fields]; } }
+class Super { constructor(self, base) { this.self = self; this.base = base; } }
 class Obj { constructor(cls) { this.cls = cls; this.f = new Map(); this.init = false; } }
 class Enum { constructor(n) { this.name = n.name; this.vs = new Map(); n.vs.forEach((v, i) => { const x = new Variant(this, v, i); this.vs.set(v.name, x); if (!v.f.length) x.unit = new EVal(x, []); }); } }
 class Variant { constructor(e, v, i) { this.e = e; this.name = v.name; this.f = v.f; this.i = i; this.unit = null; } }
@@ -329,7 +331,8 @@ class Interp {
     let p, m;
     if (typeof o === 'string') { p = S_P; m = S; } else if (isNum(o)) { const u = UALIAS[n] || n; if (u in TIME || u in DATA) return new Qty(Number(o), u, typeof o === 'bigint'); if (n === 'percent') return new Qty(Number(o), '%', typeof o === 'bigint'); m = N; } else if (Array.isArray(o)) { p = L_P; m = L; }
     else if (o instanceof Table) { if (o.map.has(n)) { const v = o.map.get(n); return v instanceof Fn && v.n.self ? new Fn(v.n, v.env, o) : v; } p = T_P; m = T; }
-    else if (o instanceof Obj) { if (o.f.has(n)) return o.f.get(n); const f = o.cls.method(n) || o.cls.static_(n); if (f) return new Fn(f, o.cls.env, o); if (n === 'copy' || n === 'clone') return new Nat(n, () => { const c = new Obj(o.cls); c.f = new Map(o.f); return c; }); }
+    else if (o instanceof Obj) { if (o.f.has(n)) return o.f.get(n); const f = o.cls.method(n) || o.cls.static_(n); if (f) { const r = new Fn(f, (o.cls.owner(n) || o.cls).env, o); r.owner = o.cls.owner(n); return r; } if (n === 'copy' || n === 'clone') return new Nat(n, () => { const c = new Obj(o.cls); c.f = new Map(o.f); return c; }); }
+    else if (o instanceof Super) { const f = o.base && o.base.method(n); if (f) { const c = o.base.owner(n), r = new Fn(f, c.env, o.self); r.owner = c; return r; } if (n === 'init') return new Nat('init', () => null); throw type(`There's no '${n}' in ${o.base ? o.base.name : 'a class this one builds on'}.`); }
     else if (o instanceof Cls) { const f = o.static_(n) || (o.method(n)); if (f) return new Fn(f, o.env, null); if (n === 'name') return o.name; if (n === 'new') return o; }
     else if (o instanceof Enum) { const v = o.vs.get(n); if (v) return v.unit || v; if (n === 'values') return new Nat(n, () => [...o.vs.values()].map(x => x.unit || x)); if (n === 'name') return o.name; }
     else if (o instanceof EVal) { const i = o.v.f.indexOf(n); if (i >= 0) return o.xs[i]; if (n === 'variant' || n === 'name') return o.v.name; if (n === 'ordinal') return BigInt(o.v.i); if (n === 'values') return o.xs.slice(); }
@@ -363,7 +366,7 @@ class Interp {
     if (f instanceof Variant) { const xs = f.f.map((n, i) => { const v = a.named.has(n) ? a.named.get(n) : a.pos[i]; if (v === undefined) throw type(`${f.name}() needs a value for '${n}'.`); return v; }); if (a.pos.length > f.f.length) throw type(`${f.name}() takes ${f.f.length} argument${f.f.length === 1 ? '' : 's'} but got ${a.pos.length}.`); return new EVal(f, xs); }
     if (f instanceof Cls) return yield* this.make(f, a); if (!(f instanceof Fn)) throw type(`${typeName(f)} (${repr(f)}) can't be called.`);
     if (++this.depth > 1200) { this.depth = 0; throw fail('Error', 'Too many nested calls: does a function call itself for ever?'); } yield* this.tick();
-    const n = f.n, env = new Env(f.env), ps = n.ps, name = n.name; env.defers = []; if (f.self) env.def('self', f.self, 'let');
+    const n = f.n, env = new Env(f.env), ps = n.ps, name = n.name; env.defers = []; if (f.self) env.def('self', f.self, 'let'); if (f.owner) env.def(' super', new Super(f.self, f.owner.base), 'let');
     const pos = a.block ? [...a.pos, a.block] : a.pos; let i = 0;
     for (const p of ps) { let v; if (p.rest) { v = pos.slice(i); i = pos.length; } else if (a.named.has(p.name)) v = a.named.get(p.name); else if (i < pos.length) v = pos[i++]; else if (p.def) v = yield* this.ev(p.def, env); else throw type(`${name}() needs a value for '${p.name}'.`); env.def(p.name, p.type && v != null ? this.typed(v, p.type, `'${p.name}'`) : v, 'var', null); }
     if (i < pos.length) throw type(`${name}() takes ${ps.length} argument${ps.length === 1 ? '' : 's'} but got ${pos.length}.`); for (const k of a.named.keys()) if (!ps.some(p => p.name === k)) throw type(`${name}() has no parameter named '${k}'.`);
@@ -374,7 +377,7 @@ class Interp {
     const o = new Obj(c); o.init = true; const env = new Env(c.env); env.def('self', o, 'let'); const fs = c.fields();
     for (const f of fs) { let v = f.init ? yield* this.ev(f.init, env) : null; if (f.init) v = this.typed(v, f.type, `${c.name}.${f.name}`); o.f.set(f.name, v); }
     const m = lit ? null : c.method('init');
-    if (m) yield* this.invoke(new Fn(m, c.env, o), a); else { if (a.pos.length > fs.length) throw type(`${c.name}() takes ${fs.length} argument${fs.length === 1 ? '' : 's'} but got ${a.pos.length}.`); a.pos.forEach((v, i) => a.named.set(fs[i].name, v)); for (const [k, v] of a.named) this.setMember(o, k, v); if (c.struct) for (const f of fs) if (!f.init && !a.named.has(f.name) && !(f.type && f.type.q)) throw type(`${c.name} needs a value for '${f.name}'.`); }
+    if (m) { const w = c.owner('init'), f = new Fn(m, w.env, o); f.owner = w; yield* this.invoke(f, a); } else { if (a.pos.length > fs.length) throw type(`${c.name}() takes ${fs.length} argument${fs.length === 1 ? '' : 's'} but got ${a.pos.length}.`); a.pos.forEach((v, i) => a.named.set(fs[i].name, v)); for (const [k, v] of a.named) this.setMember(o, k, v); if (c.struct) for (const f of fs) if (!f.init && !a.named.has(f.name) && !(f.type && f.type.q)) throw type(`${c.name} needs a value for '${f.name}'.`); }
     o.init = false; return o;
   }
   *argsOf(xs, b, env) { const pos = [], named = new Map(); for (const x of xs) { const v = yield* this.ev(x.v, env); if (x.sp) pos.push(...toList(v)); else if (x.n) named.set(x.n, v); else pos.push(v); } return { pos, named, block: b ? yield* this.ev(b, env) : null }; }
@@ -386,6 +389,7 @@ class Interp {
       case 'Lit': return n.unit ? new Qty(Number(n.v), n.unit, typeof n.v === 'bigint') : n.v;
       case 'Id': return this.lookup(n, env);
       case 'Tpl': { let s = ''; for (const p of n.p) s += typeof p === 'string' ? p : yield* this.show(yield* this.ev(p, env)); roomFor(s.length); return s; }
+      case 'Super': { const b = env.find(' super'); if (!b) throw fail('NameError', "'super' only means something inside a method."); return b.v; }
       case 'Self': { const s = this.self(env); if (s === undefined) throw fail('NameError', "'self' only means something inside a method."); return s; }
       case 'List': { const o = []; for (const x of n.xs) if (x.sp) o.push(...toList(yield* this.ev(x.sp, env))); else o.push(yield* this.ev(x, env)); return o; }
       case 'Tup': { const o = []; for (const x of n.xs) o.push(yield* this.ev(x, env)); return new Tuple(o); }

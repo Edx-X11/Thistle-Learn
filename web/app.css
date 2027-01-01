@@ -1,7 +1,7 @@
 /* Thistle Learn. E_DX Rose by night, Rose Dawn by day, and a line colour for each level. */
 @font-face{font-family:Source;src:url(fonts/SourceSans3.woff);font-weight:200 900;font-display:swap}@font-face{font-family:Source;src:url(fonts/SourceSans3-Italic.woff);font-weight:200 900;font-style:italic;font-display:swap}@font-face{font-family:Anon;src:url(fonts/AnonymousPro.woff);font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#fbf4f5,#160c12);--card:light-dark(#fff,#24131b);--ink:light-dark(#3a2430,#f1dfe3);--bright:light-dark(#22121a,#fff4f6);--soft:light-dark(#6d5763,#b8a2b0);--rule:light-dark(#dcc0c7,#4a2735);--rose:light-dark(#9e475c,#e7a3ad);--fill:light-dark(#933f53,#e7a3ad);--on:light-dark(#fff,#22121a);--ok:light-dark(#2f6b45,#8fd6a5);--bad:light-dark(#8a4b12,#f0a359);--mono:Anon,ui-monospace,Menlo,Consolas,monospace;
---A0:#e7a3ad;--A1:#4fb5af;--A2:#f2c46a;--B1:#f29a3a;--B2:#ea5f9f;--R1:#4fb5af;--R2:#e7a3ad}
+--A0:#e7a3ad;--A1:#4fb5af;--A2:#f2c46a;--B1:#f29a3a;--B2:#ea5f9f;--R1:#4fb5af;--R2:#e7a3ad;--R3:#f2c46a;--P1:#f2c46a;--P2:#4fb5af;--P3:#ea5f9f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Source,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
