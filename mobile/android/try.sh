@@ -9,7 +9,7 @@ sees() { local w i; for i in 1 2 3 4 5 6; do w=$(words); case $w in *"$1"*) retu
 tap() {
   local b= i x y X Y
   for i in 1 2 3 4 5 6; do
-    b=$(words | grep -oE "(text|content-desc)=\"[^\"]*$1[^\"]*\"[^>]*bounds=\"[^\"]*\"" | grep -v 'bounds="\[0,0\]\[0,0\]"' | grep -oE '[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+' | head -1 || true)
+    b=$(words | grep -oE "(text|content-desc)=\"$1\"[^>]*bounds=\"[^\"]*\"" | grep -v 'bounds="\[0,0\]\[0,0\]"' | grep -oE '[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+' | head -1 || true)
     [ -z "$b" ] || break; sleep 3
   done
   [ -n "$b" ] || { echo "no '$1' to tap"; trouble; }
@@ -29,14 +29,15 @@ shot tried; adb uninstall $id
 adb install "$real"; adb logcat -c
 adb shell am start -W -n $id/.MainActivity; sleep 6; shot home
 sees "Das Alphabet" || trouble
-tap "Start here"; sees "Add all to review" || trouble; tap "Add all to review"; shot words; sees "added" || trouble
+tap "[^\"]*Start here"; sees "Add all to review" || trouble; tap "Add all to review"; shot words; sees "added" || trouble
 adb shell input keyevent BACK; sleep 2; sees "Das Alphabet" || trouble
 # stopped and started, the words are still waiting: the number is on the Review button
 sleep 2; adb shell am force-stop $id; adb shell am start -W -n $id/.MainActivity; sleep 5; sees "Review 14 words" || trouble; shot again
 # the reminder asks first, and then really is set
 tap "Plan"; adb shell input swipe 500 1800 500 300; sleep 1; adb shell input swipe 500 1800 500 300; sleep 1; adb shell input swipe 500 1800 500 300; sleep 2; shot plan
-tap "Remind me"; shot asks; tap "Allow"; shot set
+tap "Remind me"; shot asks; tap "Allow"; shot set; sees "Turn it off" || trouble
 adb shell dumpsys alarm | grep $id || trouble
-adb shell am broadcast -a remind -n $id/.Reminder || true
+adb shell run-as $id am broadcast -a remind -n $id/.Reminder || true
+adb shell cmd statusbar expand-notifications; sleep 2; shot bar
 if adb logcat -d | grep "ANR in $id"; then trouble; fi
 if adb logcat -d | grep -A3 'FATAL EXCEPTION' | grep "Process: $id"; then trouble; fi
