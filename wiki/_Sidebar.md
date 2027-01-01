@@ -1,6 +1,7 @@
 **[Thistle Learn](Home)**
 
 - [Getting started](Getting-Started)
+- [Phone apps](Phone-Apps)
 - [The workbook](The-Workbook)
 - [Your own documents](Your-Own-Documents)
 - [Review and Anki](Review-and-Anki)
