@@ -31,6 +31,10 @@ const Store = (() => {
   const load = o => { if (!o?.done || !o.cards) throw new Error('not progress'); const d = docs({ ...fresh(0), ...o }), e = Math.max(S.e, o.e || 0); for (const id in d) merge(id, e, d[id]); save(); };
   const b64 = s => { let r = ''; for (const b of new TextEncoder().encode(s)) r += String.fromCharCode(b); return btoa(r); };
   async function connect(changed) {
+    if (Phone) { // the phone apps keep progress in a file of their own, which a browser can't clear away
+      try { const r = await Phone.call('get'); if (r.text) load(JSON.parse(r.text)); } catch {}
+      whole = j => Phone.call('put', { text: j }).catch(() => {}); push(); return changed();
+    }
     if (location.hostname === '127.0.0.1' && globalThis.THISTLE_PROGRAM) try { // the program for computers
       const h = { 'X-Thistle-Learn': '1' }, r = await fetch('api/progress', { headers: h }); if (r.ok) { const t = await r.text(); whole = j => fetch('api/progress', { method: 'PUT', headers: h, body: j, keepalive: j.length < 6e4 }).catch(() => {}); if (t) load(JSON.parse(t)); changed(); } } catch {}
     const use = globalThis.claude?.use; if (!use) return;
@@ -42,6 +46,6 @@ const Store = (() => {
       }, () => {});
     } catch {}
   }
-  return { get s() { return S; }, save, connect, load, code: () => b64(JSON.stringify(S)), fromCode: c => load(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(c.trim()), x => x.charCodeAt(0))))),
+  return { get s() { return S; }, save, flush() { clearTimeout(timer); keep(); if (put || whole) push(); }, connect, load, code: () => b64(JSON.stringify(S)), fromCode: c => load(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(c.trim()), x => x.charCodeAt(0))))),
     reset() { const old = Object.keys(docs()); S = fresh(Date.now()); save(); if (put) for (const id of old) if (!['main', 'again'].includes(id)) { delete sent[id]; chain = chain.then(() => put(id, { e: S.e, j: id[0] === 'w' ? '[]' : id[0] === 'c' ? '{}' : '{"t":0}' })).catch(() => {}); } } };
 })();

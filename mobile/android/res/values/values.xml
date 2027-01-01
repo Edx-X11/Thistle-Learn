@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app">Thistle Learn</string>
+    <color name="top">#2b1622</color>
+    <color name="foot">#0f080c</color>
+    <color name="icon">#24131b</color>
+    <style name="Learn" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/top</item>
+        <item name="android:statusBarColor">@color/top</item>
+        <item name="android:navigationBarColor">@color/foot</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

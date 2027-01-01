@@ -35,6 +35,6 @@ const Paper = (() => {
   }
   let claudeSave; globalThis.claude?.use?.('downloads').then(d => { claudeSave = d; }).catch(() => {});
   /** Saves a file. Gives back false if it couldn't. */
-  async function save(name, text, type = 'text/plain') { if (claudeSave) { try { await claudeSave.save({ filename: name, data: new Blob([text], { type }) }); return true; } catch { return false; } } if (globalThis.claude) return false; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: type + ';charset=utf-8' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); return true; }
+  async function save(name, text, type = 'text/plain') { if (Phone) return Phone.save(name, text, type).catch(() => false); if (claudeSave) { try { await claudeSave.save({ filename: name, data: new Blob([text], { type }) }); return true; } catch { return false; } } if (globalThis.claude) return false; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: type + ';charset=utf-8' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); return true; }
   return { read, save, unzip };
 })();
