@@ -26,9 +26,9 @@ There: **Plan, Copy my progress**. In the app: **Plan**, paste it under **Progre
 
 **Plan, Daily reminder:** pick a time and press **Remind me**. Your phone asks whether the app may send notifications. Android may show it some minutes late to save power.
 
-## No German voice?
+## No voice?
 
-Android: **Settings**, search for **Text-to-speech**, and install German. iPhone: **Settings, Accessibility, Spoken Content, Voices, German**. Then close the app and open it again.
+Android: **Settings**, search for **Text-to-speech**, and install German or English. iPhone: **Settings, Accessibility, Spoken Content, Voices**. Then close the app and open it again.
 
 ## For the person who makes the releases
 

@@ -123,9 +123,9 @@ final class Page: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScript
         switch op {
         case "get": off { let f = try self.place("progress.json"); self.answer(id, FileManager.default.fileExists(atPath: f.path) ? ["text": try String(contentsOf: f, encoding: .utf8)] : [:]) }
         case "put": off { try Data(s("text").utf8).write(to: self.place("progress.json"), options: .atomic); self.answer(id) }
-        case "voice": answer(id, ["ready": german != nil])
+        case "voice": answer(id, ["ready": speaker(s("lang")) != nil])
         case "speak":
-            guard let v = german else { return refuse(id, Said(text: "There is no German voice.")) }
+            guard let v = speaker(s("lang")) else { return refuse(id, Said(text: "There is no voice for this language.")) }
             try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio, options: .duckOthers) // heard with the silent switch on, too
             voice.stopSpeaking(at: .immediate)
             for l in a["lines"] as? [[String: Any]] ?? [] {
@@ -154,9 +154,9 @@ final class Page: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScript
         }
     }
 
-    private var german: AVSpeechSynthesisVoice? {
-        let l = AVSpeechSynthesisVoice.speechVoices().filter { $0.language == "de-DE" }
-        return l.max { $0.quality.rawValue < $1.quality.rawValue } ?? AVSpeechSynthesisVoice(language: "de-DE")
+    private func speaker(_ lang: String) -> AVSpeechSynthesisVoice? {
+        let l = AVSpeechSynthesisVoice.speechVoices().filter { $0.language == lang }
+        return l.max { $0.quality.rawValue < $1.quality.rawValue } ?? AVSpeechSynthesisVoice(language: lang)
     }
 
     // ----------------------------------------------------------------------------------------------- reminder

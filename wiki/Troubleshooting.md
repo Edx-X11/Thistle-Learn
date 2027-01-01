@@ -1,6 +1,6 @@
 # When something goes wrong
 
-**I can't hear anything.** Your device needs a German voice. Android: **Settings, Text-to-speech**, install German. iPhone: **Settings, Accessibility, Spoken Content, Voices, German**. Windows: **Settings, Time & language, Speech, Add voices**. Mac: **System Settings, Accessibility, Spoken Content, System voice, Manage Voices**. Linux browsers often have none. In dictation, **No sound? Show the words** helps.
+**I can't hear anything.** Your device needs a voice for the language you're learning. For German: Android: **Settings, Text-to-speech**, install German. iPhone: **Settings, Accessibility, Spoken Content, Voices, German**. Windows: **Settings, Time & language, Speech, Add voices**. Mac: **System Settings, Accessibility, Spoken Content, System voice, Manage Voices**. Linux browsers often have none. In dictation, **No sound? Show the words** helps.
 
 **My answer was right but marked wrong.** Press **Mine was right too**. If the book should have known, [tell us](https://github.com/Edx-X11/Thistle-Learn/issues) the chapter and your answer.
 
