@@ -35,7 +35,7 @@ async def main():
             await fill(await g.evaluate(RIGHT)); s = await hand(); await wide(u + ' compared')
             if s != '100%': wrong.append((u, s))
         ok(f'{len(units)} workbook pages, done right, all get 100%', not wrong, wrong); ok('every chapter is done', await g.evaluate('Object.values(Store.s.done).filter(d => d.p >= 80).length') == len(units))
-        await go('#folder'); ok('the folder holds the pages of this book', await g.locator('.task').count() in (40, 12))
+        await go('#folder'); ok('the folder holds the pages of this book', await g.locator('.task').count() in (40, 18))
         # a page with mistakes, put right
         c2 = await b.new_context(viewport={'width': 390, 'height': 844}, color_scheme='light'); g0, g = g, await c2.new_page(); g.on('pageerror', lambda e: errs.append(str(e))); g.set_default_timeout(8000)
         await page('a1-4'); a = await g.evaluate(RIGHT); bads = list(a); bads[0] = 'das falsche Wort'; bads[7] = 'xxx'; bads[-1] = ''
@@ -57,6 +57,8 @@ async def main():
         await go2(g, U, '#rs-1'); await g.fill('#ex', 'while true { }'); await g.click('[data-a=run]'); await g.wait_for_selector('text=Stopped after 4 seconds', timeout=9000); ok('a loop that never ends is stopped', True)
         await g.fill('#ex', 'print("<img src=x onerror=alert(1)>")\nprint(nope)'); await g.click('[data-a=run]'); await g.wait_for_timeout(400); ok('output is only ever text, and errors say where', await g.locator('.outbox img').count() == 0 and 'line 2' in await g.inner_text('.outbox'), await g.inner_text('.outbox'))
         await page('rs-1'); a = await g.evaluate(RIGHT); a[-1] = 'print("Total: 15")'; await fill(a); s = await hand(); ok('printing the right thing the wrong way doesn\'t count', s != '100%' and 'not made the way' in await g.inner_text('.paper'), s); await g.click('[data-a=own]'); ok('but a person can overrule it', await g.inner_text('.mark .big') == '100%')
+        await go2(g, U, '#py-1'); await g.fill('#ex', 'while True: pass'); await g.click('[data-a=run]'); await g.wait_for_selector('text=Stopped after 4 seconds', timeout=9000); ok('in Python too', True)
+        await g.fill('#ex', 'print(1)\nprnt(2)'); await g.click('[data-a=run]'); await g.wait_for_timeout(300); ok('a Python error says what and where', "NameError: name 'prnt' is not defined (line 2)" in await g.inner_text('.outbox'), await g.inner_text('.outbox'))
         # words, warm-ups, writing, library
         await go2(g, U, '#review'); await g.fill('#ownw', '# a note\nclosure\ta function that remembers\nfoo = bar\nbroken'); await g.click('[data-a=ownadd]'); ok('own words go in', '2 added' in await g.inner_text('main'))
         async with g.expect_download() as d: await g.click('[data-a=anki]')

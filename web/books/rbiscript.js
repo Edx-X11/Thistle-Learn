@@ -1,9 +1,9 @@
 // The RBIScript workbook. Every script here is run by tests/books.mjs.
 // g: [title, paragraphs, table]. ex: an example to run and change. d: gaps, "code «answer»|hint".
 // pr: "what does it print?" scripts. k: tasks, [what to do, where to start, a sample solution, a must-use pattern or null].
-(window.BOOKS ??= []).push({id:'rbiscript',name:'RBIScript',title:'RBIScript from scratch',code:true,levels:[['R1','First steps'],['R2','Real scripts']],
+(window.BOOKS ??= []).push({id:'rbiscript',name:'RBIScript',title:'RBIScript from scratch',code:true,levels:[['R1','First steps'],['R2','Real scripts'],['R3','Bigger programs']],
 check:['It prints exactly what was asked','Names say what the values are','let for values that stay, var for ones that change','I could explain every line'],
-along:{R1:[['RBIScript guide','The full language guide and tutorial','https://github.com/Edx-X11/RBIScript/wiki']],R2:[['Cookbook','Ready-made scripts to read and change','https://github.com/Edx-X11/RBIScript/wiki/Cookbook']]},
+along:{R1:[['RBIScript guide','The full language guide and tutorial','https://github.com/Edx-X11/RBIScript/wiki']],R2:[['Cookbook','Ready-made scripts to read and change','https://github.com/Edx-X11/RBIScript/wiki/Cookbook']],R3:[['Language guide','Everything the language can do, with examples','https://github.com/Edx-X11/RBIScript/wiki/Language-Guide'],['Errors and testing','How to test your own scripts','https://github.com/Edx-X11/RBIScript/wiki/Errors-and-Testing']]},
 units:[
 {id:'rs-1',lv:'R1',t:'Hello',en:'Printing and comments',can:'Write a script that prints what you want.',
 g:['A script runs from top to bottom',['Each line is one instruction. <b>print</b> shows something on the screen. Text goes inside double quotes: <code>"like this"</code>.','Print several things at once by putting commas between them. RBIScript adds a space for you.','Anything after <code>//</code> is a <b>comment</b>. It is a note for people, and the script ignores it.'],[['You write','It prints'],['print("Hi")','Hi'],['print("a", "b")','a b'],['print(5)','5'],['// a note','(nothing)']]],
@@ -418,5 +418,335 @@ let list = new Todo()
 list.add("milk")
 list.add("bread")
 list.done(2)
-list.show()`,'class']]}
+list.show()`,'class']]},
+
+{id:'rs-13',lv:'R3',t:'Text, cut and joined',en:'Slices, split and join',can:'Take text apart and build neat lines from it.',
+g:['Text is a row of letters',['A <b>slice</b> takes a piece: <code>word[0:3]</code> starts at 0 and stops before 3. Leave a side out to go to the end. <code>[::-1]</code> is backwards. Lists work the same way.','<b>split</b> cuts text into a list, and <b>join</b> puts a list together. <b>trim</b> takes the spaces off both ends.','Text itself never changes. These methods give you a new one, so keep the answer.','<b>pad_right</b> and <b>pad_left</b> fill up with spaces, which makes columns line up.'],[['You write','Result'],['"thistle"[0:4]','this'],['"thistle"[-3:]','tle'],['"a,b".split(",")','["a", "b"]'],['["a", "b"].join("-")','a-b'],['"  hi ".trim()','hi'],['"tea".pad_right(6) + "2"','tea   2']]],
+ex:`let line = "  Mia Scott, 31, Glasgow "
+let [name, age, city] = line.trim().split(", ")
+print("{name.upper()} lives in {city}")
+
+for item in ["tea:2", "sandwich:5"] {
+    let [what, price] = item.split(":")
+    print(what.pad_right(10) + price.pad_left(3))
+}`,
+w:`slice|a piece of text or of a list
+split()|cuts text into a list
+join()|puts a list together as text
+trim()|takes the spaces off both ends
+pad_right()|fills up with spaces on the right
+unpacking|giving each part of a list its own name`,
+d:`print(word[:«3»])|the first three letters
+print(word[«::-1»])|backwards
+let parts = line.«split»(",")|cut at the commas
+print(words.«join»(" "))|put together with spaces
+let clean = typed.«trim»()|without spaces at the ends`,
+pr:[`let w = "marshmallow"
+print(w[0:5], w[-4:])`,`print("a b c".split(" ").join("+"))`,`let t = "tea"
+t.upper()
+print(t, t.upper())`],
+k:[['Write is_palindrome(word): is it the same backwards, whatever the capitals? Print it for "Anna" and "Otter", one per line.','fn is_palindrome(word) {\n    \n}\n',`fn is_palindrome(word) {
+    let w = word.lower()
+    return w == w[::-1]
+}
+print(is_palindrome("Anna"))
+print(is_palindrome("Otter"))`,'fn +is_palindrome'],['Turn the full name into initials with dots: "Mary Ann Smith" becomes "M.A.S."','let name = "Mary Ann Smith"\n',`let name = "Mary Ann Smith"
+print(name.split(" ").map(part => part[0] + ".").join(""))`,'split']]},
+
+{id:'rs-14',lv:'R3',t:'Counting and grouping',en:'Tables as lookups',can:'Count things, and sort them into groups.',
+g:['A table can hold anything you count',['Use square brackets when the key is in a variable: <code>counts[word]</code>. With a dot, RBIScript would look for a field called "word".','Count with <code>counts[word] = (counts[word] ?? 0) + 1</code>: take what is there, or 0, and add one.','<b>group_by</b> sorts a list into groups by whatever you ask. <b>sort_by</b> puts it in order, and <b>max</b> takes a function too.','Loop over keys and values together: <code>for key, value in table</code>.'],[['You write','Meaning'],['t[key]','the value for that key, or nil'],['t[key] = 5','set it'],['for k, v in t { }','every pair'],['l.group_by(w =&gt; w.len())','groups by length'],['l.sort_by(p =&gt; p.age)','youngest first'],['l.sort_by_desc(p =&gt; p.age)','oldest first']]],
+ex:`let words = ["tea", "milk", "tea", "cake", "tea", "milk"]
+var counts = {}
+for w in words { counts[w] = (counts[w] ?? 0) + 1 }
+for w, n in counts { print("{w}: {n}") }
+
+let animals = ["cat", "horse", "dog", "mouse"]
+for size, names in animals.group_by(a => a.len()) {
+    print(size, "letters:", names.join(", "))
+}`,
+w:`key|what you look a value up by
+pair|a key with its value
+group_by()|sorts a list into groups
+sort_by()|puts a list in order by something
+sort_by_desc()|the same, biggest first`,
+d:`counts«[»word] = 1|the key is in a variable
+counts[w] = (counts[w] «??» 0) + 1|what is there, or 0
+for name«,» score in scores { print(name) }|keys and values together
+let g = people.«group_by»(p => p.city)|one group for each city
+let best = players.«sort_by_desc»(p => p.score)|highest score first`,
+pr:[`var t = {}
+t["a"] = 1
+t["b"] = 2
+t["a"] = 5
+print(t["a"], t.len())`,`let l = [{n: "x", v: 3}, {n: "y", v: 1}]
+print(l.sort_by(i => i.v).map(i => i.n).join(" "))`,`let g = [1, 2, 3, 4, 5].group_by(n => n % 2 == 0 ? "even" : "odd")
+print(g["odd"].sum(), g["even"].sum())`],
+k:[['Count the letters in "banana" and print each one with its number, like "b: 1", in the order they first appear.','var counts = {}\n',`var counts = {}
+for letter in "banana".chars() {
+    counts[letter] = (counts[letter] ?? 0) + 1
+}
+for letter, n in counts { print("{letter}: {n}") }`,'for'],['Print the three best players, best first, like "1. Ali (72)".','let players = [\n    {name: "Mia", score: 40},\n    {name: "Tom", score: 15},\n    {name: "Ali", score: 72},\n    {name: "Zoe", score: 55},\n]\n',`let players = [
+    {name: "Mia", score: 40},
+    {name: "Tom", score: 15},
+    {name: "Ali", score: 72},
+    {name: "Zoe", score: 55},
+]
+for i, p in players.sort_by_desc(p => p.score).take(3) {
+    print("{i + 1}. {p.name} ({p.score})")
+}`,'sort']]},
+
+{id:'rs-15',lv:'R3',t:'Functions as values',en:'Passing functions, and pipelines',can:'Hand a function to another function, and chain steps so they read in order.',
+g:['A function is a value too',['You can store a function in a variable, put it in a table and pass it on. That is how map and filter work.','A function can also make and give back a function. The new one remembers the values around it. This is called a <b>closure</b>.','<code>x |> f(a)</code> is the same as <code>f(x, a)</code>. With <b>pipelines</b>, the steps stand in the order they happen.','<b>...nums</b> collects any number of arguments in a list.'],[['You write','Meaning'],['let f = x =&gt; x + 1','a function in a variable'],['twice(f, 5)','pass it on'],['[1, 2] |&gt; sum()','the same as sum([1, 2])'],['fn total(...nums)','any number of values'],['return n =&gt; n * by','give back a function']]],
+ex:`fn multiplier(by) => n => n * by
+
+let double = multiplier(2)
+let triple = multiplier(3)
+print(double(10), triple(10))
+
+fn twice(f, x) => f(f(x))
+print(twice(double, 5))
+
+fn shout(text) => text.upper() + "!"
+"hello" |> shout() |> print()`,
+w:`closure|a function that remembers the values around it
+pipeline|steps written in the order they happen
+the pipe|the two signs that pass a value on
+higher-order function|one that takes or gives back a function
+...|collects all the other arguments in a list`,
+d:`let add = (a, b) «=>» a + b|a function in a variable
+[3, 1] «|>» sum() |> print()|pass it on
+fn total(«...»nums) => nums.sum()|any number of values
+fn adder(n) { «return» x => x + n }|give back a function`,
+pr:[`fn apply(f, n) => f(n)
+print(apply(x => x * x, 6))`,`fn counter() {
+    var n = 0
+    return () => { n += 1; return n }
+}
+let c = counter()
+c()
+c()
+print(c())`,`fn total(...nums) => nums.sum()
+print(total(), total(1, 2, 3))`],
+k:[['Write repeat_it(times, f), which calls f with 1, 2, 3 and so on, as often as times says. Use it to print "Round 1" to "Round 3".','fn repeat_it(times, f) {\n    \n}\n',`fn repeat_it(times, f) {
+    for i in 1..times { f(i) }
+}
+repeat_it(3, n => print("Round {n}"))`,'fn +repeat_it'],['Make a table of operations with the keys "+", "-" and "*", each holding a function. Then work out every sum in the list with it, and print the answers one per line.','let sums = [[6, "+", 2], [6, "-", 2], [6, "*", 2]]\n',`let sums = [[6, "+", 2], [6, "-", 2], [6, "*", 2]]
+let ops = {
+    "+": (a, b) => a + b,
+    "-": (a, b) => a - b,
+    "*": (a, b) => a * b,
+}
+for s in sums {
+    let op = ops[s[1]]
+    print(op(s[0], s[2]))
+}`,'=>']]},
+
+{id:'rs-16',lv:'R3',t:'One of a few',en:'Types and enums',can:'Say what kind of value belongs where, so mistakes show up early.',
+g:['Types catch mistakes for you',['Write a type after a colon, and RBIScript checks every value that arrives: <code>var lives: Int = 3</code>. Types are optional. They pay off in longer scripts.','<code>String?</code> may also be nil. <code>Int | String</code> can be either.','An <b>enum</b> lists everything a value can be: <code>enum Light { Red, Amber, Green }</code>. A misspelt one is an error at once, and misspelt text is not.','<b>match</b> and enums go together well.'],[['You write','Meaning'],['n: Int','a whole number'],['name: String','text'],['ok: Bool','true or false'],['owner: String?','text or nil'],['fn f(n: Int) -&gt; String','takes an Int, gives back text'],['enum Size { Small, Large }','one of these']]],
+ex:`enum Light { Red, Amber, Green }
+
+fn next(light: Light) -> Light {
+    return match light {
+        Light.Red => Light.Green,
+        Light.Green => Light.Amber,
+        Light.Amber => Light.Red,
+    }
+}
+
+var now = Light.Red
+for i in 1..4 {
+    print(now)
+    now = next(now)
+}
+
+try {
+    var lives: Int = 3
+    lives = "three"
+} catch (e) { print("Caught it:", e.message) }`,
+w:`type|what kind of value something is
+Int|a whole number
+enum|a list of everything a value can be
+optional|may also be nothing, written with a question mark
+union|one type or another, written with a bar`,
+d:`var score«:» Int = 0|say what type it is
+let owner: String«?» = nil|text, or nothing
+«enum» Size { Small, Large }|one of these
+fn square(n: Int) «->» Int { return n * n }|what it gives back`,
+pr:[`enum Pet { Cat, Dog }
+let p = Pet.Dog
+print(p == Pet.Dog, p == Pet.Cat)`,`fn half(n: Int) => n / 2
+try { print(half("ten")) } catch (e) { print("wrong type") }`,`var n: Int = 1
+n += 4
+print(n, type_of(n))`],
+k:[['Make an enum Size with Small, Medium and Large, and a function price(size: Size) that gives back 2, 3 or 4. Print the price of all three, one per line.','enum Size {  }\n',`enum Size { Small, Medium, Large }
+
+fn price(size: Size) -> Int {
+    return match size {
+        Size.Small => 2,
+        Size.Medium => 3,
+        Size.Large => 4,
+    }
+}
+for s in [Size.Small, Size.Medium, Size.Large] { print(price(s)) }`,'enum +Size'],['Write describe(name: String, owner: String?) that gives back "Tib belongs to Ali", or "Tib belongs to nobody" if the owner is nil. Print both.','',`fn describe(name: String, owner: String?) -> String {
+    return "{name} belongs to {owner ?? "nobody"}"
+}
+print(describe("Tib", "Ali"))
+print(describe("Tib", nil))`,'String\\?']]},
+
+{id:'rs-17',lv:'R3',t:'Building on a class',en:'Inheritance',can:'Make a new kind of thing from one you have.',
+g:['A dog is an animal, with extras',['<code>class Dog : Animal</code> starts with everything Animal has. That is <b>inheritance</b>.','Write a method again to change it. <b>super</b> reaches the one you replaced.','Code that works with an Animal works with a Dog too, and each one answers in its own way.','Only do this when "a Dog <b>is an</b> Animal" makes sense. A car <b>has an</b> engine, so give it one as a field instead.'],[['You write','Meaning'],['class Dog : Animal { }','build on Animal'],['super.init(name)','do what Animal does first'],['fn speak() =&gt; "Woof"','write a method again to replace it'],['rex is Animal','true for a Dog too']]],
+ex:`class Shape {
+    name: String
+    init(name) { this.name = name }
+    fn area() => 0
+    fn show() { print("{this.name} with area {this.area()}") }
+}
+
+class Square : Shape {
+    side: Int
+    init(side) {
+        super.init("Square")
+        this.side = side
+    }
+    fn area() => this.side * this.side
+}
+
+class Rectangle : Shape {
+    w: Int
+    h: Int
+    init(w, h) {
+        super.init("Rectangle")
+        this.w = w
+        this.h = h
+    }
+    fn area() => this.w * this.h
+}
+
+for s in [new Square(3), new Rectangle(2, 5)] { s.show() }`,
+w:`inheritance|building a class on another one
+super|reaches the class you built on
+override|to write a method again in the new class
+is|asks whether a value is of some type
+subclass|a class built on another`,
+d:`class Dog «:» Animal { }|build on Animal
+init(name) { «super».init(name) }|what Animal does first
+fn speak() => «super».speak() + "!"|what Animal says, and more
+print(rex «is» Animal)|is it an Animal?`,
+pr:[`class A { fn hi() => "A" }
+class B : A { }
+class C : A { fn hi() => "C" }
+print(new A().hi(), new B().hi(), new C().hi())`,`class A {
+    x: Int = 1
+}
+class B : A {
+    fn up() { this.x += 1 }
+}
+let b = new B()
+b.up()
+print(b.x, b is A)`,`class A { fn hi() => "hello" }
+class B : A { fn hi() => super.hi() + " there" }
+print(new B().hi())`],
+k:[['You have Animal. Write Dog and Cat, whose speak() gives back "Woof" and "Meow". Loop over new Dog("Bo") and new Cat("Tib"), and print "Bo says Woof" and "Tib says Meow".','class Animal {\n    name: String\n    init(name) { this.name = name }\n    fn speak() => "..."\n}\n\n',`class Animal {
+    name: String
+    init(name) { this.name = name }
+    fn speak() => "..."
+}
+
+class Dog : Animal { fn speak() => "Woof" }
+class Cat : Animal { fn speak() => "Meow" }
+
+for pet in [new Dog("Bo"), new Cat("Tib")] {
+    print("{pet.name} says {pet.speak()}")
+}`,': *Animal'],['A Monster has health, and hit(damage) takes some away. Build Troll on it: every hit does 2 damage less, but never below 0. Hit a Monster and a Troll that both start at 20, first for 5 and then for 1, and print the health of each.','class Monster {\n    health: Int = 20\n    fn hit(damage) { this.health -= damage }\n}\n\n',`class Monster {
+    health: Int = 20
+    fn hit(damage) { this.health -= damage }
+}
+
+class Troll : Monster {
+    fn hit(damage) {
+        let less = damage - 2
+        if less > 0 { super.hit(less) }
+    }
+}
+
+for m in [new Monster(), new Troll()] {
+    m.hit(5)
+    m.hit(1)
+    print(m.health)
+}`,': *Monster']]},
+
+{id:'rs-18',lv:'R3',t:'A game of your own',en:'A small project, with checks',can:'Plan a program, write it in pieces and check that it works.',
+g:['Small pieces that you can check',['Write down what the program should do first, in plain sentences. Each sentence is often one function.','Get the smallest version working, then add one thing at a time and run it after every change.','<b>assert</b> stops the script if something isn\'t true. <b>assert_eq</b> compares two values and shows both if they differ. A few of them are your first <b>tests</b>.','A map made of text, as in the example, is how many games start. Thistledown, EDX Player and Marshintine can all run RBIScript, so this is where your own add-ons begin.'],[['Step','For a maze'],['What should it do?','draw the map, move the player, stop at walls'],['What does it remember?','the rows of the map, and where the player is'],['Smallest version','draw it'],['Then','move, walls, the way out'],['Check','assert_eq(game.x, 2)']]],
+ex:`class Maze {
+    rows: List
+    x: Int = 1
+    y: Int = 1
+
+    init(rows) { this.rows = rows }
+
+    fn move(dx, dy) {
+        if this.rows[this.y + dy][this.x + dx] == "#" { return false }
+        this.x += dx
+        this.y += dy
+        return true
+    }
+
+    fn draw() {
+        for y, row in this.rows {
+            print(y == this.y ? row[0:this.x] + "@" + row[this.x + 1:] : row)
+        }
+    }
+}
+
+let maze = new Maze(["######", "#    #", "# ## #", "######"])
+assert(maze.move(1, 0), "the way is free")
+assert(not maze.move(0, 1), "there is a wall")
+assert_eq(maze.x, 2)
+maze.draw()`,
+w:`assert()|stops the script if something isn't true
+assert_eq()|checks that two values are the same
+test|code that checks other code
+bug|a mistake in a program
+refactor|to tidy code up without changing what it does`,
+d:`«assert»(score > 0, "no points")|this has to be true
+«assert_eq»(add(2, 3), 5)|these have to be the same
+assert(«not» is_wall(1, 1))|this should be false
+fn add(a, b) «=>» a + b|the short way`,
+pr:[`fn double(x) => x * 2
+assert_eq(double(4), 8)
+print("fine")`,`try { assert_eq(2 + 2, 5) } catch (e) { print("needs work") }
+print("next")`,`let row = "#..#"
+print(row[0:2] + "@" + row[3:])`],
+k:[['Write clamp_move(x, step, width): the new position, but never below 0 or above width - 1. Check it with assert_eq for (2, 1, 5), (0, -1, 5) and (4, 3, 5), which should be 3, 0 and 4. Then print "All good".','fn clamp_move(x, step, width) {\n    \n}\n',`fn clamp_move(x, step, width) {
+    return max(0, min(width - 1, x + step))
+}
+assert_eq(clamp_move(2, 1, 5), 3)
+assert_eq(clamp_move(0, -1, 5), 0)
+assert_eq(clamp_move(4, 3, 5), 4)
+print("All good")`,'assert_eq[\\s\\S]*assert_eq[\\s\\S]*assert_eq'],['Final project: a fight. Write a class Fighter with a name, health and power, and hit(other), which takes power off the other one\'s health, but never below 0. Mia (health 20, power 7) and a Troll (health 15, power 6) take turns, and Mia starts. Print "Mia hits Troll: 8 left" for every hit, and "Mia wins" at the end.','class Fighter {\n    \n}\n',`class Fighter {
+    name: String
+    health: Int
+    power: Int
+
+    init(name, health, power) {
+        this.name = name
+        this.health = health
+        this.power = power
+    }
+    fn hit(other) {
+        other.health = max(0, other.health - this.power)
+        print("{this.name} hits {other.name}: {other.health} left")
+    }
+}
+
+var attacker = new Fighter("Mia", 20, 7)
+var other = new Fighter("Troll", 15, 6)
+while true {
+    attacker.hit(other)
+    if other.health == 0 { break }
+    let t = attacker
+    attacker = other
+    other = t
+}
+print("{attacker.name} wins")`,'class +Fighter']]}
 ]});

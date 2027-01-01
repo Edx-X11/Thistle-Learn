@@ -5,6 +5,7 @@ There's no account, no tracking and no advertising.
 | Where you use it | Where your progress is |
 |---|---|
 | In a browser | In that browser. Clearing the site's data deletes it, so save a copy now and then: **Plan, Save it as a file** |
+| The Android and iPhone apps | In the app's own storage. Removing the app deletes it, so save a copy first. The Android app doesn't have permission to use the internet |
 | The program | In `progress.json`, as well as the browser. Windows: `%AppData%\Thistle Learn`. Mac: `~/Library/Application Support/Thistle Learn`. Linux and FreeBSD: `~/.config/Thistle Learn` |
 | Inside Claude | In your own private storage there. If you ask Claude to correct a text, that text goes to Claude |
 

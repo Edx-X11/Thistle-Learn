@@ -2,7 +2,7 @@
 
 ## On a phone
 
-Open [the workbook](https://edx-x11.github.io/Thistle-Learn/app/) and add it to your home screen:
+There are [apps for Android and iPhone](Phone-Apps). Or, with nothing to install, open [the workbook](https://edx-x11.github.io/Thistle-Learn/app/) and add it to your home screen:
 
 - **Android, Chrome:** the menu, then **Add to Home screen** or **Install app**
 - **iPhone, Safari:** **Share**, then **Add to Home Screen**

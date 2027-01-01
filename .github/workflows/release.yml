@@ -14,15 +14,29 @@ jobs:
       - id: x
         run: v=$(cat VERSION); echo "v=$v" >> "$GITHUB_OUTPUT"; if gh release view "v$v" >/dev/null 2>&1; then echo "v$v is out already"; else echo "go=yes" >> "$GITHUB_OUTPUT"; fi
         env: { GH_TOKEN: '${{ github.token }}' }
+      - name: The key the Android app is signed with, made the first time
+        if: steps.x.outputs.go
+        env: { PASS: '${{ secrets.ANDROID_KEY_PASSWORD }}' }
+        run: |
+          [ -n "$PASS" ] || { echo "::warning::No ANDROID_KEY_PASSWORD secret, so phones will want the old app removed, and its progress with it, before each update. The wiki's Phone apps page shows how to add one."; exit 0; }
+          [ -f packaging/android-key.enc ] && exit 0
+          [ ${#PASS} -ge 20 ] || { echo "::error::ANDROID_KEY_PASSWORD needs at least 20 characters: the key it protects is kept in public"; exit 1; }
+          keytool -genkeypair -storetype PKCS12 -keystore "$RUNNER_TEMP/key.p12" -alias learn -storepass:env PASS -keyalg RSA -keysize 4096 -validity 14600 -dname "CN=Thistle Learn, O=E_DX"
+          openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -pass env:PASS -in "$RUNNER_TEMP/key.p12" -out packaging/android-key.enc
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add packaging/android-key.enc; git commit -qm "The Android signing key, encrypted"; git push origin HEAD:main
   tests: { needs: new, if: needs.new.outputs.go, uses: ./.github/workflows/ci.yml }
+  phones: { needs: new, if: needs.new.outputs.go, uses: ./.github/workflows/phones.yml, secrets: inherit }
   publish:
-    needs: [new, tests]
+    needs: [new, tests, phones]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with: { go-version: stable, cache: false }
+      - uses: actions/download-artifact@v4
+        with: { pattern: phone-*, merge-multiple: true, path: phone }
       - run: |
-          tools/build.sh; cd dist; sha256sum * > SHA256SUMS
+          tools/build.sh; cp phone/* dist/; cd dist; sha256sum * > SHA256SUMS
           gh release create "v$V" --target "$GITHUB_SHA" --title "Thistle Learn $V" --notes-file "../docs/news/$V.md" *
         env: { GH_TOKEN: '${{ github.token }}', V: '${{ needs.new.outputs.v }}' }

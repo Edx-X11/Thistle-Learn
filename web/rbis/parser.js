@@ -583,7 +583,7 @@ class Parser {
       case 'false': return this.node('Lit', k, { v: false });
       case 'null': case 'nil': case 'None': return this.node('Lit', k, { v: null });
       case 'self': case 'this': return this.node('Self', k);
-      case 'super': throw this.err(k, "super isn't available inside Thistle yet.");
+      case 'super': return this.node('Super', k);
       case 'match': if (!(this.op('.') || this.op('=') || (this.op('(') && !this.k.sp))) return this.match(k); break;
       case 'after': {
         const s = this.noArrow; this.noArrow = true; const d = this.postfix(); this.noArrow = s; this.need('=>'); this.nl();
