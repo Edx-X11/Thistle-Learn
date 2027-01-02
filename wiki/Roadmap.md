@@ -13,12 +13,11 @@ Where Thistle Learn is going, roughly in order. Nothing here is promised, and th
 
 ## Next: more code (0.3)
 
-- **Java,** the language RBIScript itself and Marshintine are written in.
-- **Rust** after that. It needs a compiler that is too big for the page, so how its scripts will run still has to be worked out.
+- **Rust.** It needs a compiler that is too big for the page, so how its scripts will run still has to be worked out.
 - **Coloured code** in the editor.
 - **RBIScript with files and commands,** and a project in EDX Studio.
 
-*Done when every script in the Java book has also run with the real Java.*
+*Done when every script in a new book has also run with the real language, as the Python and Java ones have.*
 
 ## Alongside: trust it
 
@@ -78,5 +77,5 @@ Small releases in between that make what's here solid.
 
 ## Done
 
-- **0.2.0:** apps for Android and iPhone, English from zero to C2, a Python book, and bigger programs in RBIScript
+- **0.2.0:** apps for Android and iPhone, English from zero to C2, Python and Java books, and bigger programs in RBIScript
 - **0.1.0:** German from zero to B2, RBIScript, the workbook, your own documents, review, Anki files and the library. [Releases](https://github.com/Edx-X11/Thistle-Learn/releases)

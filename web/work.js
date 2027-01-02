@@ -5,7 +5,7 @@ const lines = s => s.split('\n'), pairs = s => lines(s).map(l => l.split('|'));
 /** Runs a script with nothing but the language: no files, no network, no page. It's stopped after 4 seconds. */
 async function runCode(code, lang, ms = 4000) {
   let out = '', err = '', I, slow = false; const add = t => { out += t; if (out.length > 20000) { out = out.slice(0, 20000) + '\n…'; I.stop(); } }, say = e => { err ||= `${e.kind || 'Error'}: ${e.message}${e.line ? ` (line ${e.line})` : ''}${e.hint ? '\n' + e.hint : ''}`; };
-  I = new (lang === 'python' ? PY : RBIS).Interp({ print: add, error: say }); const t = setTimeout(() => { slow = true; I.stop(); }, ms); try { await I.run(code); } catch (e) { say(e); } clearTimeout(t); I.stop();
+  I = new (lang === 'python' ? PY : lang === 'java' ? JAVA : RBIS).Interp({ print: add, error: say }); const t = setTimeout(() => { slow = true; I.stop(); }, ms); try { await I.run(code); } catch (e) { if (e.slow) slow = true; else say(e); } clearTimeout(t); I.stop();
   return { out: out.replace(/\s+$/, ''), err: slow ? 'Stopped after 4 seconds. Is there a loop that never ends?' : err };
 }
 const Work = (() => {
@@ -39,7 +39,7 @@ const Work = (() => {
     return { id: `${u.id}_${now.toString(36)}`, u: u.id, b: b.id, ...(b.run ? { run: b.run } : {}), st: 'draft', t0: now, t: now, it, ans, ok: {}, fix: {}, done: {}, ck: {}, out: {} };
   }
   /** Checks one script: it has to print the same thing, and use what the task asks for. */
-  async function script(it, code, lang) { const r = await runCode(code, lang); const used = !it.use || new RegExp(it.use).test(code.replace(lang === 'python' ? /#.*$/gm : /\/\/.*$/gm, '')); return { ...r, used, ok: !r.err && out(r.out) === out(it.x) && used }; }
+  async function script(it, code, lang) { const r = await runCode(code, lang); const used = !it.use || new RegExp(it.use).test(code.replace(lang === 'python' ? /#.*$/gm : /\/\/.*$|\/\*[\s\S]*?\*\//gm, '')); return { ...r, used, ok: !r.err && out(r.out) === out(it.x) && used }; }
   async function handIn(p) {
     let n = 0, good = 0; for (let i = 0; i < p.it.length; i++) { const it = p.it[i], a = p.ans[i] ?? ''; if (it.k === 'write') continue; n++; if (it.k === 'code') { const r = await script(it, a, p.run); p.out[i] = { out: r.out, err: r.err, used: r.used }; p.ok[i] = r.ok; } else p.ok[i] = String(a).trim() !== '' && same(it, a); if (p.ok[i]) good++; }
     p.st = 'done'; p.t = p.t1 = Date.now(); p.p = Math.round(good / n * 100); return p;

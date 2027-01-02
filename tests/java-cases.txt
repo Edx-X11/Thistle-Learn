@@ -1,0 +1,1525 @@
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(1.0 + " " + 0.1f + " " + 1e10 + " " + 1.5e-5 + " " + 100.0 + " " + 1234567.0 + " " + 12345678.0 + " " + 0.001 + " " + 1f/3 + " " + 1.0/3 + " " + (0.1+0.2) + " " + Double.MAX_VALUE + " " + Double.MIN_VALUE + " " + -0.0);
+        System.out.println((int) 3.99 + " " + (int) -3.99 + " " + (long) 1e19 + " " + (int) Double.NaN + " " + (byte) 200 + " " + (short) 70000 + " " + (char) 66 + " " + (int) 'z' + " " + (int) 3e9 + " " + (float) 0.1 + " " + (double) 0.1f);
+        System.out.println(5 / 2 * 2.0 + " " + 5 % -3 + " " + -5.5 % 2 + " " + 1 / 2.0f + " " + 10L / 3 + " " + 7 / 2L);
+        System.out.println(1.0 / 0 + " " + -1.0 / 0 + " " + 0.0 / 0);
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        long a = Long.MAX_VALUE; a++; System.out.println(a);
+        int i = 1_000_000; System.out.println(i * i); System.out.println((long) i * i); System.out.println(0xFF + " " + 0b1010 + " " + 017 + " " + 0xFFFFFFFF);
+        System.out.println(1 << 33); System.out.println(1L << 33); System.out.println(-8 >> 1); System.out.println(-8 >>> 28); System.out.println(~5 + " " + (6 & 3) + " " + (6 | 3) + " " + (6 ^ 3));
+        i += 1.7; System.out.println(i); byte b = 127; b++; System.out.println(b); short s = 10; s *= 1000; s *= 10; System.out.println(s); char c = 'x'; c += 1; System.out.println(c);
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        String s = "Hello"; System.out.println(s.length() + s.charAt(1) + s); System.out.println(s.charAt(0) + s.charAt(1)); System.out.println("" + s.charAt(0) + s.charAt(1));
+        System.out.println(s.substring(1) + s.substring(1, 3) + s.indexOf("l") + s.indexOf('z') + s.lastIndexOf('l') + s.toUpperCase() + s.replace('l', 'L') + s.contains("ell") + s.startsWith("He") + s.isEmpty());
+        System.out.println("  a b ".trim() + "|" + "  a b ".strip() + "|" + "ab".repeat(3) + "|" + "a,b,,c,,".split(",").length + "|" + Arrays.toString("a,b,,c,,".split(",")) + Arrays.toString("a1b22c".split("\\d+")) + Arrays.toString("abc".split("")) + Arrays.toString(" x y".split(" ")));
+        System.out.println("b".compareTo("a") + " " + "apple".compareTo("apricot") + " " + "a".compareTo("abc") + " " + "Hi".equalsIgnoreCase("hI") + " " + "abc".hashCode() + " " + "Grüße aus Köln".hashCode());
+        System.out.println("x".equals(null) + " " + String.join("-", "a", "b", "c") + " " + String.join("/", List.of("x", "y")) + " " + "a-b-c".replaceAll("-", "+") + " " + "2024-01-05".matches("\\d{4}-\\d{2}-\\d{2}") + " " + "%d items".formatted(5));
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        StringBuilder b = new StringBuilder(); for (int i = 0; i < 5; i++) b.append(i).append(','); b.setLength(b.length() - 1); System.out.println(b); System.out.println(b.reverse()); b.insert(0, "<").append('>').append(1.5).append(true); System.out.println(b.toString().length() + " " + b); b.deleteCharAt(0); b.replace(0, 2, "ZZ"); b.setCharAt(1, 'y'); System.out.println(b + " " + b.indexOf("3") + " " + b.charAt(2));
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        String t = """
+            Dear {name},
+              hello \
+            there
+            "quotes" and a tab\t|
+            """;
+        System.out.print(t); System.out.println(t.lines().count());
+        String u = """
+                one
+                  two""";
+        System.out.println(u);
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(String.format("|%s|%10s|%-10s|%.3s|", "abc", "abc", "abc", "abcdef") + String.format("%d %5d %-5d| %05d %+d %,d %x %X %o", 42, 42, 42, 42, 42, 1234567, 255, 255, 8));
+        System.out.println(String.format("%.2f %8.3f %-8.1f| %f %e %.0f %.1f %.2f %.2f", 3.14159, 3.14159, 3.14159, 1.0, 12345.678, 2.5, 0.25, 2.675, 1.005));
+        System.out.println(String.format("%c %b %% %n", 'x', true).trim() + String.format("%3$s %1$s", "a", "b", "c") + String.format("%,.2f", 9876543.21) + String.format("%(d", -5) + String.format("%08.2f", -3.14159));
+        System.out.printf("%s %s %s%n", 1, 2.0, 'c'); System.out.println(String.format("%b", "x") + String.format("%5c|%-5b|", 'q', false));
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        int[] a = {5, 3, 9, 1}; System.out.println(a.length + " " + Arrays.stream(a).sum() + " " + Arrays.stream(a).max().getAsInt() + " " + Arrays.stream(a).average().getAsDouble());
+        Arrays.sort(a); System.out.println(Arrays.toString(a) + Arrays.binarySearch(a, 5)); int[] c = Arrays.copyOf(a, 6); c[5] = 7; System.out.println(Arrays.toString(c) + Arrays.equals(a, c)); int[] d = a; d[0] = 100; System.out.println(a[0]);
+        double[] x = new double[3]; x[1] = 2; System.out.println(Arrays.toString(x)); String[] s = new String[2]; System.out.println(Arrays.toString(s)); boolean[] f = new boolean[2]; char[] h = {'a', 'b'}; System.out.println(f[0] + String.valueOf(h) + new String(h) + Arrays.toString(h)); System.out.println(h);
+        int[][] g = {{1}, {2, 3}, {}}; for (int[] r : g) System.out.print(r.length + " "); System.out.println(g[1][1]); long[] l = {1, 2}; System.out.println(l[0] + l[1]); Arrays.fill(a, 4); System.out.println(Arrays.toString(a)); int[] q = {3, 1, 2}; Arrays.sort(q, 0, 2); System.out.println(Arrays.toString(q)); Integer[] z = {3, 1, 2}; Arrays.sort(z, Collections.reverseOrder()); System.out.println(Arrays.toString(z)); int k = 0; q[k++] = k; System.out.println(Arrays.toString(q) + k);
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        List<Integer> l = new ArrayList<>(List.of(5, 3, 8)); l.add(1); l.add(0, 9); System.out.println(l + " " + l.size() + l.get(2) + l.contains(8) + l.indexOf(8)); l.remove(0); l.remove(Integer.valueOf(8)); System.out.println(l); Collections.sort(l); System.out.println(l); l.sort(Comparator.reverseOrder()); System.out.println(l); l.set(0, 100); l.removeIf(x -> x < 3); l.addAll(List.of(7, 7)); System.out.println(l + "" + Collections.max(l) + Collections.min(l) + Collections.frequency(l, 7)); l.forEach(x -> System.out.print(x + ";")); Collections.reverse(l); System.out.println(l.subList(1, 3)); System.out.println(l.equals(new LinkedList<>(l)) + " " + l.hashCode() + " " + List.of("a", "b").hashCode()); l.clear(); System.out.println(l.isEmpty());
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Map<String, Integer> m = new HashMap<>(); String[] w = "zebra apple mango kiwi banana cherry fig grape lemon lime orange papaya peach pear plum quince".split(" "); for (int i = 0; i < w.length; i++) m.put(w[i], i); System.out.println(m); System.out.println(m.keySet() + " " + m.values()); m.remove("fig"); m.putIfAbsent("new", 5); m.computeIfAbsent("x", k -> k.length()); m.compute("x", (k, v) -> v == null ? 1 : v + 1); m.computeIfPresent("kiwi", (k, v) -> null); System.out.println(m + " " + m.size() + m.get("nope") + m.getOrDefault("nope", -1) + m.containsKey("pear") + m.containsValue(5)); int t = 0; for (Map.Entry<String, Integer> e : m.entrySet()) t += e.getValue() * e.getKey().length(); System.out.println(t); for (var e : new TreeMap<>(m).entrySet()) System.out.print(e.getKey().charAt(0)); System.out.println(new HashMap<>(m));
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Set<String> s = new HashSet<>(Arrays.asList("red green blue yellow pink black white orange purple brown grey cyan magenta".split(" "))); System.out.println(s); System.out.println(s.add("red") + " " + s.add("teal") + " " + s.remove("zzz") + s); Set<Integer> n = new HashSet<>(); for (int i = 100; i > 0; i -= 7) n.add(i * 13); System.out.println(n); Set<Character> c = new TreeSet<>(); for (char x : "hello world".toCharArray()) c.add(x); System.out.println(c); TreeSet<Integer> t = new TreeSet<>(List.of(5, 1, 9)); System.out.println(t.first() + " " + t.last() + t.floor(6) + t.ceiling(6) + t.higher(9) + t.headSet(5) + t.tailSet(5) + t.descendingSet()); Set<Integer> a = new HashSet<>(Set.of(1, 2, 3)), b = new HashSet<>(Set.of(2, 3, 4)); a.retainAll(b); System.out.println(a); Set<Double> d = new HashSet<>(); d.add(1.5); d.add(2.25); d.add(-3.0); d.add(100.125); System.out.println(d); Set<Long> l = new LinkedHashSet<>(); l.add(5L); l.add(1L); System.out.println(l); Set<Boolean> q = new HashSet<>(List.of(true, false)); System.out.println(q);
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Deque<Integer> d = new ArrayDeque<>(); d.push(1); d.push(2); d.addLast(3); d.offerFirst(0); System.out.println(d + " " + d.peek() + d.pop() + d.pollLast() + d.peekLast() + d.size()); Queue<String> q = new LinkedList<>(); q.add("a"); q.offer("b"); System.out.println(q.poll() + q.peek() + q.poll() + q.poll()); Stack<Integer> s = new Stack<>(); s.push(1); s.push(2); System.out.println(s + " " + s.peek() + s.pop() + s.pop() + s.isEmpty()); PriorityQueue<Integer> p = new PriorityQueue<>(List.of(5, 1, 4, 2, 3)); System.out.println(p); StringBuilder b = new StringBuilder(); while (!p.isEmpty()) b.append(p.poll()); System.out.println(b); PriorityQueue<String> r = new PriorityQueue<>(Comparator.comparing(String::length).thenComparing(Comparator.reverseOrder())); r.addAll(List.of("ccc", "a", "bb", "b", "dd")); while (!r.isEmpty()) System.out.print(r.poll() + " "); Iterator<Integer> it = List.of(1, 2, 3).iterator(); int t = 0; while (it.hasNext()) t += it.next(); System.out.println(t); List<Integer> l = new ArrayList<>(List.of(1, 2, 3, 4)); for (Iterator<Integer> i = l.iterator(); i.hasNext();) if (i.next() % 2 == 0) i.remove(); System.out.println(l);
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        List<String> w = List.of("pear", "fig", "apple", "kiwi", "banana", "plum");
+        System.out.println(w.stream().filter(x -> x.length() > 3).map(String::toUpperCase).sorted().toList()); System.out.println(w.stream().mapToInt(String::length).sum() + " " + w.stream().mapToInt(String::length).average().orElse(0) + " " + w.stream().collect(Collectors.groupingBy(String::length)) + w.stream().collect(Collectors.groupingBy(String::length, TreeMap::new, Collectors.counting()))); System.out.println(w.stream().collect(Collectors.partitioningBy(x -> x.contains("a")))); System.out.println(w.stream().sorted(Comparator.comparing(String::length).thenComparing(Comparator.naturalOrder())).collect(Collectors.joining(", "))); System.out.println(w.stream().collect(Collectors.toMap(x -> x, String::length))); System.out.println(Stream.iterate(1, x -> x * 2).limit(10).reduce(0, Integer::sum) + " " + IntStream.range(0, 5).map(x -> x * x).boxed().toList() + Stream.of(1, 2, 3).reduce(Integer::max) + w.stream().anyMatch(x -> x.isEmpty()) + w.stream().skip(2).findFirst() + w.stream().max(Comparator.comparing(String::length)).get() + w.stream().count()); System.out.println(IntStream.rangeClosed(1, 5).summaryStatistics()); System.out.println(DoubleStream.of(1.5, 2.5).summaryStatistics()); System.out.println(Stream.of("a b", "c").flatMap(x -> Arrays.stream(x.split(" "))).toList() + "" + Stream.of(3, 1, 3, 2).distinct().sorted(Comparator.reverseOrder()).toList() + "hello".chars().filter(c -> c == 'l').count() + "hey".chars().mapToObj(c -> (char) c).toList() + Arrays.stream(new int[]{1, 2, 3}).mapToObj(Integer::toString).collect(Collectors.joining("+"))); System.out.println(Stream.of(1, 2, 3, 4).collect(Collectors.averagingInt(x -> x)) + " " + Stream.of(1, 2, 3).mapToDouble(x -> x / 2.0).sum() + Stream.of(1, 2, 3, 4, 5).takeWhile(x -> x < 4).toList() + OptionalInt.empty());
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Function<Integer, Integer> f = x -> x + 1, g = x -> x * 2; System.out.println(f.andThen(g).apply(3) + " " + f.compose(g).apply(3)); Predicate<String> p = String::isEmpty; System.out.println(p.negate().test("") + " " + p.or(x -> x.length() > 2).test("abc")); Supplier<List<String>> s = ArrayList::new; List<String> l = s.get(); l.add("x"); System.out.println(l); BiFunction<Integer, Integer, Integer> a = Math::max; System.out.println(a.apply(3, 9)); Runnable r = () -> System.out.println("run"); r.run(); Consumer<String> c = System.out::println; c.accept("hi"); UnaryOperator<String> u = x -> x + "!"; System.out.println(u.apply("a")); BinaryOperator<Integer> b = (x, y) -> x - y; System.out.println(b.apply(1, 2)); DoubleUnaryOperator d = x -> x * x; System.out.println(d.applyAsDouble(3)); IntPredicate e = x -> x % 2 == 0; System.out.println(e.test(4)); Comparator<String> k = (x, y) -> y.compareTo(x); List<String> z = new ArrayList<>(List.of("b", "c", "a")); z.sort(k); System.out.println(z); z.sort(k.reversed()); System.out.println(z); z.sort(null); System.out.println(z); int n = 5; IntUnaryOperator h = x -> x + n; System.out.println(h.applyAsInt(1)); Supplier<Double> q = () -> 1.0; System.out.println(q.get());
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Optional<String> o = Optional.of("x"), e = Optional.empty(); System.out.println(o + " " + e + o.isPresent() + e.orElse("y") + o.map(x -> x + "z").get() + e.map(x -> x + "z").isPresent() + o.filter(x -> x.equals("q")) + Optional.ofNullable(null)); o.ifPresent(System.out::println); e.ifPresentOrElse(System.out::println, () -> System.out.println("none")); System.out.println(e.or(() -> Optional.of("alt")).get()); e.get();
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        for (int i = 0; i < 3; i++) { for (int j = 0; j < 3; j++) { if (j == 1) continue; if (i == 2) break; System.out.print(i + "" + j + " "); } } System.out.println(); outer: for (int i = 0; ; i++) { for (int j = 0; j < 5; j++) { if (i * j == 6) { System.out.println(i + " " + j); break outer; } if (j > i) continue outer; } } int n = 3; while (n > 0) { System.out.print(n--); } do { n += 2; } while (n < 5); System.out.println(" " + n); int x = 5; x = x++ + ++x; System.out.println(x); int y = 10; y -= 3 - 1; System.out.println(y); System.out.println(n > 3 ? "big" : n > 1 ? "mid" : "small"); boolean b = false; if (b = true) System.out.println("assigned"); for (int i = 0, j = 10; i < j; i += 3, j--) System.out.print(i + j + " "); System.out.println(); int z; if (n > 0) z = 1; else z = 2; System.out.println(z);
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        int d = 3; switch (d) { case 1: System.out.println("one"); case 3: System.out.println("three"); case 4: System.out.println("four"); break; default: System.out.println("other"); } String s = "b"; switch (s) { case "a" -> System.out.println(1); case "b", "c" -> { System.out.println(2); } default -> System.out.println(3); } int r = switch (s) { case "a": yield 1; case "b": { int t = 5; yield t * 2; } default: yield 0; }; System.out.println(r); double v = switch (d) { case 3 -> 1; default -> 2.5; }; System.out.println(v); Object o = 42; String q = switch (o) { case Integer i when i > 100 -> "big"; case Integer i -> "int " + i; case String t -> t; default -> "?"; }; System.out.println(q); char c = 'b'; switch (c) { case 'a': case 'b': System.out.println("ab"); }
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        try { int[] a = new int[2]; a[2] = 1; } catch (ArrayIndexOutOfBoundsException e) { System.out.println(e.getMessage()); } try { "abc".charAt(5); } catch (Exception e) { System.out.println(e); } try { Integer.parseInt("12x"); } catch (NumberFormatException e) { System.out.println(e.getMessage()); } try { List.of(1).add(2); } catch (UnsupportedOperationException e) { System.out.println(e); } try { new ArrayList<>(List.of(1)).get(3); } catch (Exception e) { System.out.println(e); } try { new ArrayList<Integer>().iterator().next(); } catch (NoSuchElementException e) { System.out.println(e); } try { System.out.println(1 / (args.length)); } catch (ArithmeticException e) { System.out.println(e); } try { Double.parseDouble("x"); } catch (Exception e) { System.out.println(e); } try { List<Integer> l = new ArrayList<>(List.of(1, 2, 3)); for (int x : l) l.remove(0); } catch (Exception e) { System.out.println(e); } try { throw new IllegalStateException("bad", new RuntimeException("why")); } catch (IllegalStateException e) { System.out.println(e + " " + e.getCause()); } try { Map.of("a", 1, "a", 2); } catch (Exception e) { System.out.println(e); } try { Object o = null; o.toString(); } catch (NullPointerException e) { System.out.println("npe"); } try { int[] n = new int[-1]; } catch (Exception e) { System.out.println(e); } try { Integer i = null; int j = i; } catch (NullPointerException e) { System.out.println("npe2"); } try { new ArrayDeque<Integer>().pop(); } catch (Exception e) { System.out.println(e); } try { new Stack<Integer>().pop(); } catch (Exception e) { System.out.println(e); } try { Objects.requireNonNull(null, "give me"); } catch (Exception e) { System.out.println(e); }
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+static int f(int n) { try { if (n == 0) throw new RuntimeException("zero"); return n; } catch (RuntimeException e) { return -1; } finally { System.out.println("finally " + n); } }
+static int g() { int x = 1; try { return x; } finally { x = 2; } }
+static class R implements AutoCloseable { String n; R(String n) { this.n = n; System.out.println("open " + n); } public void close() { System.out.println("close " + n); } }
+static class TooCold extends Exception { final int t; TooCold(int t) { super("too cold: " + t); this.t = t; } }
+static void check(int t) throws TooCold { if (t < 0) throw new TooCold(t); System.out.println("fine"); }
+    public static void main(String[] args) {
+        System.out.println(f(0) + f(5)); System.out.println(g()); try (R a = new R("a"); R b = new R("b")) { System.out.println("in"); throw new IllegalStateException("x"); } catch (IllegalStateException e) { System.out.println("caught " + e.getMessage()); } try { check(5); check(-3); } catch (TooCold e) { System.out.println(e.getMessage() + e.t + e); } try { try { throw new RuntimeException("1"); } finally { System.out.println("f"); } } catch (RuntimeException e) { System.out.println(e.getMessage()); } try { Integer.parseInt("x"); } catch (NumberFormatException | NullPointerException e) { System.out.println(e.getClass().getSimpleName() + e.getClass().getName()); }
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+static abstract class Animal { protected String name; static int count = 0; Animal(String name) { this.name = name; count++; } abstract String sound(); void speak() { System.out.println(name + " says " + sound()); } @Override public String toString() { return "Animal " + name; } }
+static class Dog extends Animal { Dog(String n) { super(n); } String sound() { return "Woof"; } void fetch() { System.out.println(name + " fetches"); } }
+static class Puppy extends Dog { Puppy(String n) { super(n + " jr"); } @Override String sound() { return super.sound().toLowerCase(); } @Override void speak() { super.speak(); System.out.println("wag"); } }
+    public static void main(String[] args) {
+        List<Animal> l = List.of(new Dog("Rex"), new Puppy("Rex")); for (Animal a : l) { a.speak(); if (a instanceof Puppy p) p.fetch(); System.out.println(a + " " + (a instanceof Dog)); } System.out.println(Animal.count); Animal a = l.get(0); ((Dog) a).fetch(); Puppy q = (Puppy) a;
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+static class P implements Comparable<P> { private final String n; private int age; P(String n, int age) { this.n = n; this.age = age; } P(String n) { this(n, 18); } String getN() { return n; } int getAge() { return age; } void birthday() { age++; } @Override public boolean equals(Object o) { if (this == o) return true; if (!(o instanceof P)) return false; P p = (P) o; return age == p.age && n.equals(p.n); } @Override public int hashCode() { return Objects.hash(n, age); } @Override public int compareTo(P o) { return Integer.compare(age, o.age); } @Override public String toString() { return n + "(" + age + ")"; } }
+    public static void main(String[] args) {
+        P a = new P("Ann"), b = new P("Bob", 30), c = new P("Ann"); a.birthday(); System.out.println(a + " " + a.equals(c) + " " + a.equals(new P("Ann", 19)) + " " + (a == c) + a.hashCode()); Set<P> s = new HashSet<>(List.of(a, b)); System.out.println(s.contains(new P("Bob", 30)) + " " + s.size()); List<P> l = new ArrayList<>(List.of(b, a, c)); Collections.sort(l); System.out.println(l); l.sort(Comparator.comparing(P::getN).thenComparing(P::getAge, Comparator.reverseOrder())); System.out.println(l); l.sort(Comparator.comparingInt(P::getAge).reversed()); System.out.println(l); Map<P, String> m = new TreeMap<>(); m.put(b, "b"); m.put(a, "a"); System.out.println(m); System.out.println(l.stream().map(P::getN).distinct().toList());
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+record Point(int x, int y) { static final Point O = new Point(0, 0); Point { if (x < 0) throw new IllegalArgumentException("x " + x); } double dist(Point p) { return Math.sqrt(Math.pow(x - p.x, 2) + Math.pow(y - p.y(), 2)); } Point withX(int n) { return new Point(n, y); } }
+record Line(Point a, Point b) {} record Box<T>(T v) { <R> Box<R> map(Function<T, R> f) { return new Box<>(f.apply(v)); } }
+    public static void main(String[] args) {
+        Point p = new Point(3, 4); System.out.println(p + " " + p.x() + p.dist(Point.O) + p.equals(new Point(3, 4)) + p.hashCode() + p.withX(9)); Object o = new Line(p, new Point(1, 2)); if (o instanceof Line(Point(var x, var y), Point b) && x > 1) System.out.println(x + y + b.x()); System.out.println(new Box<>("hi").map(String::length)); System.out.println(new HashMap<>(Map.of(p, 1)).get(new Point(3, 4))); new Point(-1, 0);
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+sealed interface Shape permits Sq, Ci {} record Sq(double s) implements Shape {} record Ci(double r) implements Shape {}
+static double area(Shape s) { return switch (s) { case Sq q -> q.s() * q.s(); case Ci(double r) -> Math.PI * r * r; }; }
+enum Op { ADD("+") { int go(int a, int b) { return a + b; } }, MUL("*") { int go(int a, int b) { return a * b; } }; final String s; Op(String s) { this.s = s; } abstract int go(int a, int b); }
+enum Day { MON, TUE, SUN; boolean free() { return this == SUN; } Day next() { return values()[(ordinal() + 1) % values().length]; } }
+    public static void main(String[] args) {
+        System.out.println(area(new Sq(2)) + " " + area(new Ci(1))); for (Op o : Op.values()) System.out.println(o + o.s + o.go(3, 4)); Day d = Day.valueOf("SUN"); System.out.println(d.free() + " " + d.next() + d.name() + d.ordinal() + d.compareTo(Day.MON)); switch (d) { case MON: System.out.println("m"); break; case SUN: System.out.println("s"); } System.out.println(switch (d) { case MON, TUE -> 1; case SUN -> 2; }); Map<Day, Integer> m = new EnumMap<>(Day.class); m.put(Day.SUN, 1); m.put(Day.MON, 2); System.out.println(m); Day.valueOf("XYZ");
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+static class Counter { private int n; class Step { int by; Step(int by) { this.by = by; } void go() { n += by; } } Step step(int b) { return new Step(b); } } static class Node<T> { T v; Node<T> next; Node(T v, Node<T> next) { this.v = v; this.next = next; } } static class Chain<T> implements Iterable<T> { Node<T> head; int size; void push(T v) { head = new Node<>(v, head); size++; } public Iterator<T> iterator() { return new Iterator<T>() { Node<T> at = head; public boolean hasNext() { return at != null; } public T next() { T v = at.v; at = at.next; return v; } }; } }
+interface Greeter { String greet(String n); default Greeter twice() { return x -> greet(greet(x)); } static Greeter polite() { return n -> "Dear " + n; } }
+    public static void main(String[] args) {
+        Counter c = new Counter(); Counter.Step s = c.step(5); s.go(); s.go(); c.new Step(1).go(); System.out.println(c.n); Chain<String> h = new Chain<>(); h.push("a"); h.push("b"); for (String x : h) System.out.print(x); System.out.println(h.size); h.forEach(System.out::print); System.out.println(); System.out.println(Greeter.polite().twice().greet("Mia")); int k = 7; Greeter g = new Greeter() { int calls = 0; public String greet(String n) { calls++; return n + k + calls; } }; g.greet("x"); System.out.println(g.greet("y") + g.twice().greet("z"));
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+static int sum(int... n) { int t = 0; for (int x : n) t += x; return t; } static String f(Object o) { return "obj"; } static String f(String s) { return "str"; } static String f(int i) { return "int"; } static String f(double d) { return "dbl"; } static String f(long d) { return "long"; } static <T extends Comparable<T>> T max(List<T> l) { T b = l.get(0); for (T x : l) if (x.compareTo(b) > 0) b = x; return b; } static void swap(int[] a, int i, int j) { int t = a[i]; a[i] = a[j]; a[j] = t; } static int x = 5; static { x *= 2; } static void inc(int n) { n++; }
+    public static void main(String[] args) {
+        System.out.println(sum() + sum(1) + sum(1, 2, 3) + sum(new int[]{4, 5})); System.out.println(f("a") + f(1) + f(1.0) + f(1f) + f('c') + f(1L) + f(List.of()) + f(true)); System.out.println(max(List.of(3, 9, 2)) + max(List.of("b", "z", "a"))); int[] a = {1, 2}; swap(a, 0, 1); System.out.println(a[0] + "" + a[1] + x); inc(x); System.out.println(x);
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Random r = new Random(42); System.out.println(r.nextInt(100) + " " + r.nextInt(6) + " " + r.nextInt() + " " + r.nextDouble() + " " + r.nextBoolean() + " " + r.nextInt(5, 10) + " " + r.nextLong() + " " + r.nextGaussian() + " " + r.nextInt(64)); List<Integer> l = new ArrayList<>(List.of(1, 2, 3, 4, 5, 6)); Collections.shuffle(l, new Random(7)); System.out.println(l);
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(Math.abs(-5) + " " + Math.abs(-2.5) + Math.max(1, 2.0) + Math.min(3, 4) + Math.pow(2, 10) + Math.sqrt(2) + Math.round(2.5) + Math.round(-2.5) + Math.floor(-1.1) + Math.ceil(1.1) + Math.floorMod(-7, 3) + Math.hypot(3, 4) + Math.round(1.4f) + Math.signum(-3.0) + Math.cbrt(27)); System.out.println(Integer.toBinaryString(10) + Integer.toHexString(-1) + Integer.valueOf(5) + Integer.parseInt("-7") + Integer.parseInt("ff", 16) + Integer.compare(3, 5) + Integer.MAX_VALUE + Integer.MIN_VALUE + Long.MAX_VALUE + Integer.bitCount(7) + Double.compare(1.0, 2.0) + Character.isDigit('5') + Character.isLetter('x') + Character.toUpperCase('q') + Character.getNumericValue('7') + (char) ('a' + 2) + ('7' - '0') + Boolean.parseBoolean("TRUE") + Integer.sum(2, 3)); Math.addExact(Integer.MAX_VALUE, 1);
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner s = new Scanner("3 4.5 word\nnext line\n7"); int a = s.nextInt(); double b = s.nextDouble(); String c = s.next(); s.nextLine(); System.out.println(a + b + c + s.nextLine() + s.hasNextInt() + s.nextInt() + s.hasNext());
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+static int depth(int n) { return depth(n + 1) + 1; }
+    public static void main(String[] args) {
+        try { depth(0); } catch (StackOverflowError e) { System.out.println("too deep"); } System.out.println("after"); depth(0);
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        List<Integer> a = Arrays.asList(1, 2, 3); a.set(0, 9); System.out.println(a); Object o = a; System.out.println(o.equals(List.of(9, 2, 3)) + " " + Objects.equals(null, null) + Objects.hash(1, 2)); int[] x = {1, 2}, y = {1, 2}; System.out.println(x.equals(y) + " " + Arrays.equals(x, y) + Arrays.hashCode(x)); Integer p = 5; int q = 5; System.out.println((p == q) + " " + p.equals(q)); long l = 5; System.out.println(p.equals(l) + " " + (l == q)); System.out.println(1 == 1.0); System.out.println('a' == 97); var list = new ArrayList<Map<String, List<Integer>>>(); list.add(Map.of("k", List.of(1))); System.out.println(list.get(0).get("k").get(0) + 1); final int N = 3; System.out.println(N); a.add(5);
+    }
+}
+
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        int x = "hi";
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        String s = 5;
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        int x = 3.5; System.out.println(x);
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(y);
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        int x = 1
+        System.out.println(x);
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        int x = 1; int x = 2;
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        final int x = 1; x = 2;
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        if (5) System.out.println("a");
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        int x = 5; if (x = 5) { }
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        String s = "a"; s.size();
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        "a".foo();
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+static int f(int a) { if (a > 0) return 1; }
+    public static void main(String[] args) {
+        f(1);
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+static int f(int a) { return a; }
+    public static void main(String[] args) {
+        System.out.println(f("x"));
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+static int f(int a) { return a; }
+    public static void main(String[] args) {
+        System.out.println(f(1, 2));
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+static void f() { }
+    public static void main(String[] args) {
+        int x = f();
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+static void f() { return 1; }
+    public static void main(String[] args) {
+        f();
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        while (true) { } 
+        System.out.println("never");
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        return; 
+        System.out.println("never");
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        int n = 0; Runnable r = () -> System.out.println(n); n++;
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        int n = 0; List.of(1, 2).forEach(x -> n += x);
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+static abstract class A { abstract void go(); } static class B extends A { }
+    public static void main(String[] args) {
+        new B();
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+static abstract class A { abstract void go(); }
+    public static void main(String[] args) {
+        new A();
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+interface I { void go(); } static class B implements I { void other() { } }
+    public static void main(String[] args) {
+        new B();
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+static class A { A(int x) { } } static class B extends A { }
+    public static void main(String[] args) {
+        new B();
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+static class A { A(int x) { } }
+    public static void main(String[] args) {
+        new A();
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+static class A { A(int x) { } }
+    public static void main(String[] args) {
+        new A("s");
+    }
+}
+====
+import java.util.*;
+class Person { private String name; private void hi() { } }
+public class Main {
+    public static void main(String[] args) {
+        Person p = new Person();
+        p.name = "x";
+    }
+}
+====
+class Person { private String name; private void hi() { } }
+public class Main {
+    public static void main(String[] args) {
+        new Person().hi();
+    }
+}
+====
+public class Main {
+    public static void main(String[] args) {
+        List<String> l = new ArrayList<>();
+    }
+}
+====
+public class Main {
+    int n = 5;
+    public static void main(String[] args) {
+        System.out.println(n);
+    }
+}
+====
+public class Main {
+    void hi() { }
+    public static void main(String[] args) {
+        hi();
+    }
+}
+====
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("a");
+    }
+====
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("a';
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        char c = 'ab';
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        int x = 1 + true;
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        boolean b = "a" > "b";
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        String s = "a" - "b";
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        int x = 10; x.length();
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        int[] a = {1, 2}; a.length();
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        int[] a = {1, "b"};
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        List<Integer> l = new ArrayList<>(); l.add("x");
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        List<int> l = new ArrayList<>();
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Map<String, Integer> m = new HashMap<>(); m.put(1, 2);
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        List<String> l = List.of("a"); int x = l.get(0);
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        List<String> l = List.of("a"); for (int x : l) { }
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Dog d = new Dog();
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+static class A { } static class B { }
+    public static void main(String[] args) {
+        A a = new B();
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+static class A { } static class B extends A { }
+    public static void main(String[] args) {
+        A a = new B(); B b = a;
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        int x; System.out.println(x);
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        break;
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+enum C { RED }
+    public static void main(String[] args) {
+        C c = C.BLUE;
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+enum C { RED, GREEN }
+    public static void main(String[] args) {
+        C c = C.RED; int x = switch (c) { case RED -> 1; };
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+sealed interface S permits A, B {} record A() implements S {} record B() implements S {}
+    public static void main(String[] args) {
+        S s = new A(); int x = switch (s) { case A a -> 1; };
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        int x = switch (3) { case 1 -> 5; };
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        long big = 3000000000;
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        long a = 5; int b = a;
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        float f = 1.5;
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        int x = 5; x == 6;
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        x = 5;
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        String s = null; s.length();
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        byte b = 300;
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        int a = 5; String s = a;
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Integer i = 5.0;
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        double d = 5; Double e = 5;
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+record P(int x) { }
+    public static void main(String[] args) {
+        P p = new P(1); p.x = 5;
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+record P(int x) { }
+    public static void main(String[] args) {
+        System.out.println(new P(1).y());
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        else { }
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("a" "b");
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        int class = 5;
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        for (int i = 0; i < 3; i++ { }
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.printn("a");
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Math.foo(1);
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        String s = "abc"; char c = s[0];
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        List<String> l = new ArrayList<>(); l[0] = "a";
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        List<String> l = new List<>();
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+static int f() { }
+    public static void main(String[] args) {
+        f();
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+static f() { }
+    public static void main(String[] args) {
+        f();
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        try { int x = 1; } catch (String e) { }
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        try { Integer.parseInt("a"); } catch (Exception e) { } catch (NumberFormatException e) { }
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+static class A { final int x; A() { } }
+    public static void main(String[] args) {
+        new A();
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+static class A { static void s() { } void i() { } }
+    public static void main(String[] args) {
+        A.i();
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        switch (1) { case 1: break; case 1: break; }
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        String s = "a"; switch (s) { case 1: break; }
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        var x; 
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        var x = null;
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        int[] a = new int[3]; String s = a[0];
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        throw new String("a");
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        int a = 1; { int a = 2; }
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        int i = 0; for (int i = 0; i < 2; i++) { }
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Object o = "a"; o.length();
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Object o = "a"; String s = o;
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Object o = 5; String s = (String) o;
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        int x = (int) "5";
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        String s = (String) 5;
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        if ("a" == "a") System.out.println("same"); // own: == on text
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Integer a = 1000, b = 1000; System.out.println(a == b); // own: == on boxed
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Function<Integer, Integer> f = (a, b) -> a; 
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Runnable r = 5;
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(1 / 0);
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        int[] a = new int[2]; a[5]++;
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+static class N { N next; int v; }
+    public static void main(String[] args) {
+        N n = new N(); System.out.println(n.v); System.out.println(n.next.v);
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        List<Integer> l = new ArrayList<>(List.of(1, 2, 3)); for (Integer x : l) if (x == 1) l.remove(x);
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        List<Integer> l = new ArrayList<>(List.of(1, 2, 3)); for (Integer x : l) if (x == 2) l.remove(x); System.out.println(l);
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Map<String, Integer> m = new HashMap<>(Map.of("a", 1)); int x = m.get("b");
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
+
+public class Main {
+static class E1 extends RuntimeException { E1(String m) { super(m); } }
+    public static void main(String[] args) {
+        throw new E1("mine");
+    }
+}
+====
+import java.util.function.*;
+public class Main {
+    static int counter = 0;
+    static int next() { return ++counter; }
+    static boolean yes(String s) { System.out.print(s); return true; }
+    static boolean nope(String s) { System.out.print(s); return false; }
+    public static void main(String[] args) {
+        int[] a = new int[5]; int i = 0; a[i++] = i++; a[next()] += next() * 10; System.out.println(a[0] + " " + a[1] + " " + a[2] + i + counter);
+        if (nope("a") && yes("b") || yes("c")) System.out.println("!"); if (nope("a") & yes("b") | yes("c")) System.out.println("!");
+        int x = 5; x += x++ * 2 + x; System.out.println(x); x = -x; System.out.println(-x + - -x + ~x); System.out.println(x > 0 == false); System.out.println(1 + 2 + "3" + 4 * 5 + (6 + 7)); System.out.println('a' + 'b' + "c" + 'd' + 1); char c = 'a'; System.out.println(c++ + ++c); System.out.println((char) c + "" + (int) c); System.out.println(true ? 1 : 2.0); System.out.println(true ? 'a' : 0); Object o = true ? 1 : "x"; System.out.println(o);
+        long l = 1; l += 2.9; System.out.println(l); l <<= 40; System.out.println(l); int s = 1; s <<= 33; System.out.println(s); s = (int) l; System.out.println(s); double d = 10; d /= 4; System.out.println(d); d++; System.out.println(d); d %= 2; System.out.println(d); float f = 1.1f; f *= 2; System.out.println(f); System.out.println(f + d); System.out.println(0.1f + 0.2f); System.out.println(0.1f == 0.1); System.out.println((int) 'a' + (byte) 300); System.out.println(5 & 1 | 2 ^ 7);
+        StringBuilder b = new StringBuilder("x"); change(b); System.out.println(b); int[][] g = new int[2][]; g[0] = new int[]{1}; System.out.println(g[1] == null); String n = null; System.out.println("v" + n); n += "x"; System.out.println(n);
+    }
+    static void change(StringBuilder b) { b.append("y"); b = new StringBuilder("z"); }
+}
+
+====
+import java.util.*;
+import java.util.stream.*;
+public class Main {
+    interface Visitor<R> { R num(double v); R add(Expr a, Expr b); }
+    interface Expr { <R> R accept(Visitor<R> v); }
+    static class Num implements Expr { final double v; Num(double v) { this.v = v; } public <R> R accept(Visitor<R> x) { return x.num(v); } }
+    static class Add implements Expr { final Expr a, b; Add(Expr a, Expr b) { this.a = a; this.b = b; } public <R> R accept(Visitor<R> x) { return x.add(a, b); } }
+    static class Eval implements Visitor<Double> { public Double num(double v) { return v; } public Double add(Expr a, Expr b) { return a.accept(this) + b.accept(this); } }
+    static class Show implements Visitor<String> { public String num(double v) { return "" + v; } public String add(Expr a, Expr b) { return "(" + a.accept(this) + " + " + b.accept(this) + ")"; } }
+    public static void main(String[] args) {
+        Expr e = new Add(new Num(1), new Add(new Num(2), new Num(3.5)));
+        System.out.println(e.accept(new Show()) + " = " + e.accept(new Eval()));
+    }
+}
+====
+import java.util.*;
+class Account {
+    private static int next = 1;
+    private final int id;
+    private double balance;
+    private final List<String> log = new ArrayList<>();
+    Account(double start) { id = next++; balance = start; log("open " + start); }
+    private void log(String s) { log.add(s); }
+    void deposit(double a) { if (a <= 0) throw new IllegalArgumentException("Amount must be positive"); balance += a; log("+" + a); }
+    boolean withdraw(double a) { if (a > balance) return false; balance -= a; log("-" + a); return true; }
+    double getBalance() { return balance; }
+    List<String> getLog() { return Collections.unmodifiableList(log); }
+    @Override public String toString() { return String.format("#%d: £%.2f", id, balance); }
+}
+class Savings extends Account {
+    private final double rate;
+    Savings(double s, double r) { super(s); rate = r; }
+    void interest() { deposit(getBalance() * rate); }
+}
+public class Main {
+    public static void main(String[] args) {
+        Account a = new Account(100);
+        Savings s = new Savings(200, 0.05);
+        s.interest();
+        System.out.println(a.withdraw(150) + " " + a.withdraw(30));
+        System.out.println(a + "\n" + s);
+        System.out.println(s.getLog());
+        a.getLog().add("hack");
+    }
+}
+====
+import java.util.*;
+public class Main {
+    static long[] memo = new long[100];
+    static long fib(int n) { if (n < 2) return n; if (memo[n] != 0) return memo[n]; return memo[n] = fib(n - 1) + fib(n - 2); }
+    static void hanoi(int n, char a, char b, char c) { if (n == 0) return; hanoi(n - 1, a, c, b); moves++; if (n == 3) System.out.println(a + " -> " + c); hanoi(n - 1, b, a, c); }
+    static int moves;
+    static boolean prime(int n) { if (n < 2) return false; for (int i = 2; i * i <= n; i++) if (n % i == 0) return false; return true; }
+    static int gcd(int a, int b) { return b == 0 ? a : gcd(b, a % b); }
+    static <T> void permute(List<T> l, int k, List<List<T>> out) { if (k == l.size()) { out.add(new ArrayList<>(l)); return; } for (int i = k; i < l.size(); i++) { Collections.swap(l, i, k); permute(l, k + 1, out); Collections.swap(l, i, k); } }
+    static String bin(int n) { return n < 2 ? "" + n : bin(n / 2) + n % 2; }
+    static void bubble(int[] a) { boolean go = true; while (go) { go = false; for (int i = 1; i < a.length; i++) if (a[i - 1] > a[i]) { int t = a[i]; a[i] = a[i - 1]; a[i - 1] = t; go = true; } } }
+    public static void main(String[] args) {
+        System.out.println(fib(90)); hanoi(3, 'A', 'B', 'C'); System.out.println(moves);
+        StringBuilder b = new StringBuilder(); for (int i = 0; i < 50; i++) if (prime(i)) b.append(i).append(" "); System.out.println(b.toString().trim());
+        System.out.println(gcd(48, 36) + " " + bin(37)); List<List<Integer>> p = new ArrayList<>(); permute(new ArrayList<>(List.of(1, 2, 3)), 0, p); System.out.println(p);
+        int[] a = {5, 2, 8, 1}; bubble(a); System.out.println(Arrays.toString(a)); int h = 0; for (char c : "hash me".toCharArray()) h = 31 * h + c; System.out.println(h + " " + "hash me".hashCode());
+        char[][] board = new char[3][3]; for (char[] r : board) Arrays.fill(r, '.'); board[1][1] = 'X'; for (char[] r : board) System.out.println(new String(r)); int[][] t = new int[3][]; for (int i = 0; i < 3; i++) { t[i] = new int[i + 1]; t[i][0] = t[i][i] = 1; } System.out.println(Arrays.deepToString(t)); String s = ""; for (char c = 'a'; c <= 'e'; c++) s = c + s; System.out.println(s); long sum = 0; for (int i = 0; i < 100000; i++) sum += i * i; System.out.println(sum);
+    }
+}
+====
+import java.util.*;
+import java.util.function.*;
+public class Main {
+    static class Stack2<T> { private Object[] d = new Object[2]; private int n; void push(T t) { if (n == d.length) d = Arrays.copyOf(d, n * 2); d[n++] = t; } @SuppressWarnings("unchecked") T pop() { if (n == 0) throw new RuntimeException("empty"); T t = (T) d[--n]; d[n] = null; return t; } boolean isEmpty() { return n == 0; } }
+    static class Event<T> { private final List<Consumer<T>> l = new ArrayList<>(); void on(Consumer<T> c) { l.add(c); } void fire(T t) { for (Consumer<T> c : l) c.accept(t); } }
+    static class Pair<A, B> { final A a; final B b; Pair(A a, B b) { this.a = a; this.b = b; } static <X, Y> Pair<X, Y> of(X x, Y y) { return new Pair<>(x, y); } <C> Pair<A, C> with(C c) { return new Pair<>(a, c); } public String toString() { return "(" + a + ", " + b + ")"; } }
+    static Map<Character, Integer> count(String s) { Map<Character, Integer> m = new TreeMap<>(); for (char c : s.toCharArray()) { if (!m.containsKey(c)) m.put(c, 0); m.put(c, m.get(c) + 1); } return m; }
+    static int calc(String s) { Stack2<Integer> st = new Stack2<>(); for (String t : s.split(" ")) { switch (t) { case "+" -> st.push(st.pop() + st.pop()); case "*" -> st.push(st.pop() * st.pop()); case "-" -> { int b = st.pop(), a = st.pop(); st.push(a - b); } default -> st.push(Integer.parseInt(t)); } } return st.pop(); }
+    public static void main(String[] args) {
+        System.out.println(calc("3 4 + 2 * 5 -")); System.out.println(count("banana")); System.out.println(Pair.of("x", 1).with(2.5)); Event<String> e = new Event<>(); List<String> got = new ArrayList<>(); e.on(got::add); e.on(x -> got.add(x.toUpperCase())); e.fire("hey"); System.out.println(got);
+        Map<String, List<String>> g = new TreeMap<>(); for (String w : List.of("ant", "bee", "ape", "bat")) g.computeIfAbsent(w.substring(0, 1), k -> new ArrayList<>()).add(w); System.out.println(g); for (Map.Entry<String, List<String>> x : g.entrySet()) { System.out.println(x.getKey() + ":" + x.getValue().size()); } Map<String, Supplier<Integer>> cmd = new LinkedHashMap<>(); cmd.put("one", () -> 1); cmd.put("dice", () -> 4); cmd.forEach((k, v) -> System.out.println(k + v.get())); Function<Integer, Function<Integer, Integer>> add = a -> b -> a + b; System.out.println(add.apply(3).apply(4)); int[] c = {0}; Runnable r = () -> c[0]++; r.run(); r.run(); System.out.println(c[0]); System.out.println(new Stack2<String>().pop());
+    }
+}
+====
+import java.util.*;
+public class Main {
+    static class Game { private final int w, h; private boolean[][] c; Game(String... rows) { h = rows.length; w = rows[0].length(); c = new boolean[h][w]; for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) c[y][x] = rows[y].charAt(x) == '#'; } private int near(int y, int x) { int n = 0; for (int dy = -1; dy <= 1; dy++) for (int dx = -1; dx <= 1; dx++) if ((dy != 0 || dx != 0) && c[(y + dy + h) % h][(x + dx + w) % w]) n++; return n; } void step() { boolean[][] d = new boolean[h][w]; for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) { int n = near(y, x); d[y][x] = n == 3 || c[y][x] && n == 2; } c = d; } @Override public String toString() { StringBuilder b = new StringBuilder(); for (boolean[] r : c) { for (boolean v : r) b.append(v ? '#' : '.'); b.append('\n'); } return b.toString(); } }
+    enum Dir { N(0, -1), E(1, 0), S(0, 1), W(-1, 0); final int dx, dy; Dir(int dx, int dy) { this.dx = dx; this.dy = dy; } Dir right() { return values()[(ordinal() + 1) % 4]; } }
+    public static void main(String[] args) { Game g = new Game(".....", "..#..", "..#..", "..#..", "....."); g.step(); System.out.print(g); int x = 0, y = 0; Dir d = Dir.N; for (char c : "FFRFFRFRRF".toCharArray()) { if (c == 'R') d = d.right(); else { x += d.dx; y += d.dy; } } System.out.println(x + "," + y + " " + d); Map<Dir, String> m = new EnumMap<>(Dir.class); m.put(Dir.W, "west"); m.put(Dir.N, "north"); System.out.println(m + " " + Dir.valueOf("E").dx); Set<Dir> s = new TreeSet<>(List.of(Dir.S, Dir.E)); System.out.println(s); Object o = Dir.N; System.out.println(o.equals(Dir.N) + " " + (o == Dir.N)); }
+}
+====
+import java.util.*;
+import java.util.stream.*;
+public class Main {
+    record Song(String title, String artist, int seconds, double rating) {}
+    public static void main(String[] args) {
+        List<Song> s = List.of(new Song("Ae Fond Kiss", "Eddi", 245, 4.5), new Song("Loch Lomond", "Runrig", 312, 4.9), new Song("Caledonia", "Dougie", 268, 4.9), new Song("Skye", "Runrig", 199, 4.1));
+        System.out.println(s.stream().sorted(Comparator.comparingDouble(Song::rating).reversed().thenComparing(Song::title)).map(Song::title).toList());
+        Map<String, Integer> tm = s.stream().collect(Collectors.groupingBy(Song::artist, TreeMap::new, Collectors.summingInt(Song::seconds))); System.out.println(tm);
+        System.out.println(s.stream().collect(Collectors.groupingBy(Song::artist, Collectors.mapping(Song::title, Collectors.toList()))));
+        System.out.println(s.stream().mapToInt(Song::seconds).max().orElse(0) + " " + s.stream().max(Comparator.comparingInt(Song::seconds)).map(Song::title).orElse("?"));
+        System.out.printf("%.3f%n", s.stream().mapToDouble(Song::rating).average().orElse(0)); System.out.println(s.stream().collect(Collectors.averagingDouble(Song::rating)));
+        System.out.println(s.stream().filter(x -> x.seconds() > 250).map(x -> x.title().charAt(0)).map(String::valueOf).collect(Collectors.joining()));
+        String text = "the quick brown fox jumps over the lazy dog the end"; Map<String, Long> n = Arrays.stream(text.split(" ")).collect(Collectors.groupingBy(w -> w, Collectors.counting())); System.out.println(n); n.entrySet().stream().sorted(Map.Entry.<String, Long>comparingByValue().reversed().thenComparing(Map.Entry.comparingByKey())).limit(3).forEach(e -> System.out.println(e.getKey() + " " + e.getValue()));
+        System.out.println(IntStream.rangeClosed(1, 15).mapToObj(i -> i % 15 == 0 ? "FizzBuzz" : i % 3 == 0 ? "Fizz" : i % 5 == 0 ? "Buzz" : String.valueOf(i)).collect(Collectors.joining(" "))); System.out.println(Stream.of(1, 2, 3, 4).peek(x -> System.out.print("p" + x + " ")).filter(x -> x % 2 == 0).findFirst().get()); System.out.println(Stream.iterate(1, x -> x < 50, x -> x * 3).toList() + " " + IntStream.of(3, 1, 2).sorted().boxed().collect(Collectors.toList())); double[] d = s.stream().mapToDouble(Song::rating).toArray(); System.out.println(d.length + " " + d[0]); String[] a = s.stream().map(Song::title).toArray(String[]::new); System.out.println(a[1]); System.out.println(Stream.of("a", "b", "a").collect(Collectors.toSet())); System.out.println(Stream.of("a", "bb").collect(Collectors.toMap(String::length, x -> x))); Stream.of("a", "a").collect(Collectors.toMap(x -> x, x -> 1));
+    }
+}
+====
+public class Main {
+    static class A { static String s = init("A.s"); String f = init("A.f"); { init("A block"); } A() { init("A()"); hook(); } void hook() { System.out.println("A.hook"); } static { init("A static"); } static String init(String x) { System.out.println(x); return x; } }
+    static class B extends A { String g = A.init("B.g"); B() { this(1); A.init("B()"); } B(int n) { super(); A.init("B(int)"); } @Override void hook() { System.out.println("B.hook " + g); } static { A.init("B static"); } }
+    public static void main(String[] args) { System.out.println("start"); new B(); System.out.println("--"); A a = new A(); new Main().run(); }
+    int v = 3; void run() { class Loc { int w = v * 2; int sum() { return w + v; } } Loc l = new Loc(); v = 10; System.out.println(l.sum()); Object o = new Object() { int z = 5; @Override public String toString() { return "anon" + (z + v); } }; System.out.println(o); Runnable r = () -> v++; r.run(); System.out.println(v); this.v = 1; System.out.println(Main.this.v); }
+}
+====
+import java.util.*;
+public class Main {
+    static class Matrix { final double[][] m; Matrix(double[][] m) { this.m = m; } Matrix times(Matrix o) { int n = m.length, k = o.m[0].length; double[][] r = new double[n][k]; for (int i = 0; i < n; i++) for (int j = 0; j < k; j++) for (int q = 0; q < o.m.length; q++) r[i][j] += m[i][q] * o.m[q][j]; return new Matrix(r); } }
+    static String caesar(String s, int k) { StringBuilder b = new StringBuilder(); for (char c : s.toCharArray()) { if (Character.isUpperCase(c)) b.append((char) ('A' + (c - 'A' + k + 26) % 26)); else if (Character.isLowerCase(c)) b.append((char) ('a' + (c - 'a' + k + 26) % 26)); else b.append(c); } return b.toString(); }
+    public static void main(String[] args) { Matrix a = new Matrix(new double[][]{{1, 2}, {3, 4}}); System.out.println(Arrays.deepToString(a.times(a).m)); System.out.println(caesar("Hello, World!", 3) + caesar(caesar("Hello", 3), -3)); double total = 0; for (double p : new double[]{19.99, 5.01, 0.1}) total += p; System.out.println(total); System.out.printf("%.2f %6.1f%% %s%n", total, 45.678, total > 25); int cents = (int) Math.round(total * 100); System.out.println(cents); System.out.println((double) 1 / 3 * 3 == 1.0); System.out.println(1e-4 + " " + 123456789.123 + " " + 1.0E-10f + " " + (float) 1e10 + " " + 3.0e5f + " " + 16777217f); int i = 'a' * 2; System.out.println(i); short s = (short) 40000; System.out.println(s); long f = 1; for (int n = 1; n <= 20; n++) f *= n; System.out.println(f); System.out.println(f * 21); System.out.println(Long.parseLong("123") + Long.MIN_VALUE); System.out.println(0.1 + 0.7); System.out.println(100 * 1.1); System.out.println(3.0f * 1.1f); System.out.println((int) (4.35 * 100)); }
+}
