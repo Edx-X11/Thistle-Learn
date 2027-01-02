@@ -11,10 +11,9 @@ Where Thistle Learn is going, roughly in order. Nothing here is promised, and th
 | iPhone and iPad | An IPA with every release, for AltStore or Sideloadly | The same |
 | Everything else | The web version | The same |
 
-## Next: more code (0.3)
+## Next: more code (0.4)
 
-- **Rust.** It needs a compiler that is too big for the page, so how its scripts will run still has to be worked out.
-- **Coloured code** in the editor.
+- **Rust.** The real compiler is too big for the page, so it gets a small Rust of its own, like Java has. The part that reads programs is started on the `rust` branch.
 - **RBIScript with files and commands,** and a project in EDX Studio.
 
 *Done when every script in a new book has also run with the real language, as the Python and Java ones have.*
@@ -77,5 +76,5 @@ Small releases in between that make what's here solid.
 
 ## Done
 
-- **0.2.0:** apps for Android and iPhone, English from zero to C2, Python and Java books, and bigger programs in RBIScript
+- **0.3.0:** apps for Android and iPhone, English from zero to C2, Python and Java books, and bigger programs in RBIScript
 - **0.1.0:** German from zero to B2, RBIScript, the workbook, your own documents, review, Anki files and the library. [Releases](https://github.com/Edx-X11/Thistle-Learn/releases)
