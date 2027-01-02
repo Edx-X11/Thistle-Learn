@@ -35,7 +35,7 @@ async def main():
             await fill(await g.evaluate(RIGHT)); s = await hand(); await wide(u + ' compared')
             if s != '100%': wrong.append((u, s))
         ok(f'{len(units)} workbook pages, done right, all get 100%', not wrong, wrong); ok('every chapter is done', await g.evaluate('Object.values(Store.s.done).filter(d => d.p >= 80).length') == len(units))
-        await go('#folder'); ok('the folder holds the pages of this book', await g.locator('.task').count() in (40, 18))
+        await go('#folder'); ok('the folder holds the pages of this book', await g.locator('.task').count() in (40, 35, 18))
         # a page with mistakes, put right
         c2 = await b.new_context(viewport={'width': 390, 'height': 844}, color_scheme='light'); g0, g = g, await c2.new_page(); g.on('pageerror', lambda e: errs.append(str(e))); g.set_default_timeout(8000)
         await page('a1-4'); a = await g.evaluate(RIGHT); bads = list(a); bads[0] = 'das falsche Wort'; bads[7] = 'xxx'; bads[-1] = ''
@@ -59,6 +59,13 @@ async def main():
         await page('rs-1'); a = await g.evaluate(RIGHT); a[-1] = 'print("Total: 15")'; await fill(a); s = await hand(); ok('printing the right thing the wrong way doesn\'t count', s != '100%' and 'not made the way' in await g.inner_text('.paper'), s); await g.click('[data-a=own]'); ok('but a person can overrule it', await g.inner_text('.mark .big') == '100%')
         await go2(g, U, '#py-1'); await g.fill('#ex', 'while True: pass'); await g.click('[data-a=run]'); await g.wait_for_selector('text=Stopped after 4 seconds', timeout=9000); ok('in Python too', True)
         await g.fill('#ex', 'print(1)\nprnt(2)'); await g.click('[data-a=run]'); await g.wait_for_timeout(300); ok('a Python error says what and where', "NameError: name 'prnt' is not defined (line 2)" in await g.inner_text('.outbox'), await g.inner_text('.outbox'))
+        await go2(g, U, '#jv-1'); await g.fill('#ex', 'public class Main {\n  public static void main(String[] a) {\n    while (true) { }\n  }\n}'); await g.click('[data-a=run]'); await g.wait_for_selector('text=Stopped after 4 seconds', timeout=12000); ok('and in Java', True)
+        await g.fill('#ex', 'public class Main {\n  public static void main(String[] a) {\n    int x = "hi"\n  }\n}'); await g.click('[data-a=run]'); await g.wait_for_timeout(300); ok('Java finds a missing semicolon', "';' expected (line 3)" in await g.inner_text('.outbox'), await g.inner_text('.outbox'))
+        for h in ('#rs-3', '#py-5', '#jv-11'): await go2(g, U, h); await g.fill('#ex', 'if x < 3 && "<b>":\n\t7 # //'); r = await g.evaluate("(()=>{const t=document.querySelector('#ex'),q=t.previousElementSibling,a=getComputedStyle(t),b=getComputedStyle(q);return [q.textContent===t.value+'\\n',q.querySelectorAll('i').length>2,['fontSize','fontFamily','lineHeight','paddingLeft','paddingTop','tabSize'].every(k=>a[k]===b[k])]})()"); ok('colours sit behind the script ' + h, all(r), str(r))
+        await g.fill('#ex', 'public class Main {\n  public static void main(String[] a) {\n    int x = "hi";\n  }\n}'); await g.click('[data-a=run]'); await g.wait_for_timeout(300); ok('and the wrong type', "String cannot be converted to int (line 3)" in await g.inner_text('.outbox'), await g.inner_text('.outbox'))
+        # the English book: its own numbers, prices and clock, and short forms count as long ones
+        ok('short forms, and what stays wrong', await g.evaluate("[[\"don't go\",'do not go',1],['I am here',\"I'm here\",1],[\"it's\",'its',0],[\"dogs'\",\"dog's\",0],[';',',',0],[';',';',1],[\"she can't\",'she cannot',1]].filter(([a,b,w])=>Work.same({k:'in',a:[a]},b)!=w).length") == 0)
+        await go2(g, U, '#e-a0-2'); await g.click('.tabs [data-x=practice]'); await g.click('[data-a=tr][data-x="num:20"]'); ok('a trainer in English', not __import__('re').search('zwei|drei|zehn|German', await g.inner_text('main')), await g.inner_text('main')); await g.click('[data-a=quit]')
         # words, warm-ups, writing, library
         await go2(g, U, '#review'); await g.fill('#ownw', '# a note\nclosure\ta function that remembers\nfoo = bar\nbroken'); await g.click('[data-a=ownadd]'); ok('own words go in', '2 added' in await g.inner_text('main'))
         async with g.expect_download() as d: await g.click('[data-a=anki]')

@@ -3,5 +3,5 @@ package web
 
 import "embed"
 
-//go:embed *.html *.css *.js *.svg *.png *.webmanifest books rbis py fonts
+//go:embed *.html *.css *.js *.svg *.png *.webmanifest books rbis py java fonts
 var Files embed.FS

@@ -61,8 +61,9 @@ public class MainActivity extends Activity {
     private FrameLayout frame;
     private WebView web;
     private TextToSpeech tts;
-    private int voice; // 0 while it starts, 1 with German, -1 without
-    private int voiceAsked = -1, asking = -1, allowing = -1;
+    private int voice; // 0 while it starts, 1 when it can speak, -1 when there is none
+    private final java.util.Map<Integer, String> voiceAsked = new java.util.LinkedHashMap<>();
+    private int asking = -1, allowing = -1;
     private byte[] toSave;
     private String time = "";
 
@@ -80,11 +81,12 @@ public class MainActivity extends Activity {
         tts = new TextToSpeech(this, s -> main.post(() -> {
             voice = -1;
             try {
-                if (s == TextToSpeech.SUCCESS && tts != null && tts.setLanguage(Locale.GERMANY) >= TextToSpeech.LANG_AVAILABLE) voice = 1;
+                if (s == TextToSpeech.SUCCESS && tts != null) voice = 1;
             } catch (RuntimeException e) {
                 Log.w(TAG, "voice", e);
             }
-            if (voiceAsked >= 0) heard(voiceAsked);
+            for (java.util.Map.Entry<Integer, String> e : voiceAsked.entrySet()) heard(e.getKey(), e.getValue());
+            voiceAsked.clear();
         }));
         show();
     }
@@ -187,7 +189,7 @@ public class MainActivity extends Activity {
             switch (op) {
                 case "get": answer(id, progress().exists() ? o.put("text", new String(Files.readAllBytes(progress().toPath()), StandardCharsets.UTF_8)) : o); break;
                 case "put": write(progress(), a.getString("text")); answer(id, o); break;
-                case "voice": main.post(() -> { if (voice == 0) voiceAsked = id; else heard(id); }); break;
+                case "voice": main.post(() -> { if (voice == 0) voiceAsked.put(id, a.optString("lang")); else heard(id, a.optString("lang")); }); break;
                 case "speak": main.post(() -> speak(id, a)); break;
                 case "hush": main.post(() -> { if (tts != null) tts.stop(); }); answer(id, o); break;
                 case "copy": main.post(() -> getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText("Thistle Learn", a.optString("text")))); answer(id, o); break;
@@ -213,10 +215,18 @@ public class MainActivity extends Activity {
 
     // -------------------------------------------------------------------------------------------------- voice
 
-    private void heard(int id) {
-        voiceAsked = -1;
+    private boolean speaks(String lang) {
         try {
-            answer(id, new JSONObject().put("ready", voice > 0));
+            return voice > 0 && tts != null && tts.setLanguage(Locale.forLanguageTag(lang)) >= TextToSpeech.LANG_AVAILABLE;
+        } catch (RuntimeException e) {
+            Log.w(TAG, "voice", e);
+            return false;
+        }
+    }
+
+    private void heard(int id, String lang) {
+        try {
+            answer(id, new JSONObject().put("ready", speaks(lang)));
         } catch (JSONException e) {
             refuse(id, e);
         }
@@ -224,13 +234,8 @@ public class MainActivity extends Activity {
 
     private void speak(int id, JSONObject a) {
         JSONArray l = a.optJSONArray("lines");
-        if (voice < 1 && tts != null) try { // it may have been installed since
-            if (tts.setLanguage(Locale.GERMANY) >= TextToSpeech.LANG_AVAILABLE) voice = 1;
-        } catch (RuntimeException e) {
-            Log.w(TAG, "voice", e);
-        }
-        if (voice < 1 || l == null) {
-            refuse(id, new IOException("There is no German voice."));
+        if (l == null || !speaks(a.optString("lang"))) {
+            refuse(id, new IOException("There is no voice for this language."));
             return;
         }
         tts.stop();

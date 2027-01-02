@@ -1,6 +1,6 @@
 # Thistle Learn
 
-Workbooks you do first and compare with the answers at the end. German from zero to B2, Python and RBIScript.
+Workbooks you do first and compare with the answers at the end. German from zero to B2, English from zero to C2, Python, Java and RBIScript.
 
 **[Open your workbook](https://edx-x11.github.io/Thistle-Learn/app/)** or **[download it](https://github.com/Edx-X11/Thistle-Learn/releases/latest)**
 

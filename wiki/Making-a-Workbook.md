@@ -41,6 +41,6 @@ A code book has `code: true`. Its gaps are marked `«like this»`, and it has th
 2. Give each level a colour in `web/app.css`, such as `--A1`.
 3. Run `node tests/books.mjs`. It says what's missing and runs every script.
 
-Level names and colours are shared between books. The warm-ups and voices are written for German so far, so another language needs some work in `app.js` too. It can run RBIScript, and with `run: 'python'` in the book also Python ([`python.js`](https://github.com/Edx-X11/Thistle-Learn/blob/main/web/books/python.js) is an example).
+Level names and colours are shared between books. German and English work today. Another language needs an entry in `LANG` at the top of `app.js`, with its voice, its numbers and a few prompts. In a book that explains a language in itself, like [`english.js`](https://github.com/Edx-X11/Thistle-Learn/blob/main/web/books/english.js), `o` holds the sentence and what to do to get there. It can run RBIScript, and with `run: 'python'` in the book also Python ([`python.js`](https://github.com/Edx-X11/Thistle-Learn/blob/main/web/books/python.js) is an example).
 
 Write your own texts and exercises. Don't copy them out of a textbook or a course.
